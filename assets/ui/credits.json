@@ -1,0 +1,262 @@
+[
+  {
+    "key": "back",
+    "path": "Textures/Interface/Default/Slots/back.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "fe66a5e778ab37c486d6e690a6fff3a1e44424aa555aaa475bc91484404cb83c",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "belt",
+    "path": "Textures/Interface/Default/Slots/belt.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "606ba11dfb5e00d9cb726f17395c42a86e0dabdd709d09ac31940ecd74f601c2",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "ears",
+    "path": "Textures/Interface/Default/Slots/ears.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "7cc878498dbcb84a220740d85965618b4eae05ef404f3fa96a9243ed9f8e6a6c",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "glasses",
+    "path": "Textures/Interface/Default/Slots/glasses.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "b390eb9278567ce58bef3de6e66c5d234dec842ae8f866caba498d04d7f21cf9",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "gloves",
+    "path": "Textures/Interface/Default/Slots/gloves.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "b9c42c53aefe0275215da877b957b41820cf16a67cc970aad0511c1fdba4f175",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "hand_l",
+    "path": "Textures/Interface/Default/Slots/hand_l.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "bee66d7410ef57d4f2cb98229c14e5ff106ed0927200dee2aae1d93736ce42d7",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "hand_r",
+    "path": "Textures/Interface/Default/Slots/hand_r.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "4c50d42407b0950e973e156d864462d27d9187d7e268712408048a12aaab7256",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "head",
+    "path": "Textures/Interface/Default/Slots/head.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "9648935f7e5309dbbd004eec3cb4ab0cff7375574dfc869603ba832758004395",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "id",
+    "path": "Textures/Interface/Default/Slots/id.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "cc3af7a7c91442905d050f57b2721a462d5b354c309ffa1ec221a24182882e34",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "mask",
+    "path": "Textures/Interface/Default/Slots/mask.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "743dc44ec4617e95834541d64ab9211b341e7c8b78f5b2e3a35bb800b01493f1",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "neck",
+    "path": "Textures/Interface/Default/Slots/neck.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "8068130806d2ddf9ab24b8bd27a0e6b72a5dad0bd0bb059551ec1539fff7346d",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "pocket",
+    "path": "Textures/Interface/Default/Slots/pocket.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "a4bb1e8188fe871ba3b0b4b6fa0ddd5e0e3a13cff2ff3f0eff73b01a4d88a72c",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "shoes",
+    "path": "Textures/Interface/Default/Slots/shoes.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "1486ba9763f02fea3bbb25aab44f41a3f55d557f83cab1b19b8b6d5886f4b1cc",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "suit",
+    "path": "Textures/Interface/Default/Slots/suit.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "5d2a5fa0df14dcc91ff98a7735443ea639ee9db8f8b654a6046d63601c6bef2b",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "suit_storage",
+    "path": "Textures/Interface/Default/Slots/suit_storage.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "fdf8241442c92a805739d3547215bc6db845371aefe3fcbf64ee19b683114a19",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "toggle",
+    "path": "Textures/Interface/Default/Slots/toggle.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "b67c071023199fffce56496a224fcf8888e1db0a66730b9528acf0e11bf53195",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "uniform",
+    "path": "Textures/Interface/Default/Slots/uniform.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "7d84955eb522601b3f749fde9e93084cb56b0a4cff534cdd44f676df8807b02d",
+    "notice": "Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement."
+  },
+  {
+    "key": "SlotBackground",
+    "path": "Textures/Interface/Default/SlotBackground.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "61a7efffccfbc149955dceb68544d12650affc8a663da3ae8be066964791469a",
+    "notice": "Default UI family metadata retained; noncommercial distribution only."
+  },
+  {
+    "key": "blocked",
+    "path": "Textures/Interface/Default/blocked.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "643ecc49abfecbeac3a009a3034b5b20bc70354d4adf40a9387779bc7c2b83da",
+    "notice": "Default UI family metadata retained; noncommercial distribution only."
+  },
+  {
+    "key": "item_status_left",
+    "path": "Textures/Interface/Default/item_status_left.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "2b85d4e05ae5cf901fbed29b2df7d8f65ff7e7784302f7a7a02e6029ecd70d12",
+    "notice": "Default UI family metadata retained; noncommercial distribution only."
+  },
+  {
+    "key": "item_status_right",
+    "path": "Textures/Interface/Default/item_status_right.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "a796fa1e8782e0ac0defcc73f6f1e56261d770aa4765652a5e1e69e3fb0d7efe",
+    "notice": "Default UI family metadata retained; noncommercial distribution only."
+  },
+  {
+    "key": "slot_highlight",
+    "path": "Textures/Interface/Default/slot_highlight.png",
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from https://github.com/goonstation/goonstation at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, slightly modified by PixelTK, ID slots made by YoungThugSS14",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Textures/Interface/Default",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "32a0e61765480e6df2140cfc13e00f6da11791a8b6a2d9df2064b478543edaec",
+    "notice": "Default UI family metadata retained; noncommercial distribution only."
+  },
+  {
+    "key": "logo",
+    "path": "Textures/Logo/logo.png",
+    "license": "CC-BY-SA-4.0",
+    "copyright": "By AftrLite",
+    "source": "https://github.com/space-wizards/space-station-14/pull/44473/",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "d9287be66882960634fcb22200351f38220ea997e398ae98a3f817812933b321",
+    "notice": null
+  },
+  {
+    "key": "parallax",
+    "path": "Textures/Parallaxes/SnowballParallaxBG.png",
+    "license": "CC-BY-3.0",
+    "copyright": "By ketufaispikinut",
+    "source": "https://github.com/ketufaispikinut",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "edf1606ebb92e4199667d83b63453b0b67c241d7e8f6e218afd69cf8716d1e20",
+    "notice": null
+  },
+  {
+    "key": "font",
+    "path": "Fonts/NotoSans/NotoSans-Regular.ttf",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2012 Google Inc. All Rights Reserved.",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Fonts/NotoSans",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "9e9b4c53bd25cad9c04d370f133a5e32d166d0d54e2a9ad6cba4a31fcd382d5b",
+    "notice": null
+  },
+  {
+    "key": "font-bold",
+    "path": "Fonts/NotoSans/NotoSans-Bold.ttf",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2012 Google Inc. All Rights Reserved.",
+    "source": "https://github.com/space-wizards/space-station-14/tree/master/Resources/Fonts/NotoSans",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "68bdd57a1e1e62663a0b372c7224204b82a89820b9cf30391337f61f0c5e7123",
+    "notice": null
+  }
+]

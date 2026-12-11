@@ -1,0 +1,75 @@
+"""Extract original SS14 UI assets; preserve supplied attribution, including NC."""
+from cache_reader import get,c,VERSION
+import pathlib,json,base64,hashlib,sys
+from PIL import Image
+import re,struct,xml.etree.ElementTree as ET
+root=pathlib.Path(__file__).resolve().parents[1];out=root/'assets/ui';out.mkdir(exist_ok=True)
+assets={};records=[]
+def add(key,path,license,copyright,source,notice=None):
+ data=get(path)
+ mime='font/ttf' if path.endswith('.ttf') else 'image/png'
+ assets[key]='data:'+mime+';base64,'+base64.b64encode(data).decode()
+ records.append(dict(key=key,path=path,license=license,copyright=copyright,source=source,changes='Unmodified original file; browser display scaling only.',sha256=hashlib.sha256(data).hexdigest(),notice=notice))
+source='https://github.com/space-wizards/space-station-14'
+meta=json.loads(get('Textures/Interface/Default/meta.json'))
+for key in ['back','belt','ears','glasses','gloves','hand_l','hand_r','head','id','mask','neck','pocket','shoes','suit','suit_storage','toggle','uniform']:
+ add(key,'Textures/Interface/Default/Slots/'+key+'.png',meta['license'],meta['copyright'],source+'/tree/master/Resources/Textures/Interface/Default', 'Default UI family metadata declares CC-BY-NC-SA-3.0. Included conservatively under those noncommercial terms, with the full family copyright statement.')
+for key in ['SlotBackground','blocked','item_status_left','item_status_right','slot_highlight']:
+ add(key,'Textures/Interface/Default/'+key+'.png',meta['license'],meta['copyright'],source+'/tree/master/Resources/Textures/Interface/Default', 'Default UI family metadata retained; noncommercial distribution only.')
+(out/'default.meta.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf-8')
+logo=get('Textures/Logo/attribution.yml').decode();(out/'logo-attribution.yml').write_text(logo,encoding='utf-8')
+assert 'CC-BY-SA-4.0' in logo and 'AftrLite' in logo
+add('logo','Textures/Logo/logo.png','CC-BY-SA-4.0','By AftrLite','https://github.com/space-wizards/space-station-14/pull/44473/')
+add('parallax','Textures/Parallaxes/SnowballParallaxBG.png','CC-BY-3.0','By ketufaispikinut','https://github.com/ketufaispikinut')
+(out/'parallax-attributions.yml').write_bytes(get('Textures/Parallaxes/attributions.yml'))
+fontlic=get('Fonts/NotoSans/LICENSE.txt').decode();(out/'FONT-LICENSE.txt').write_text(fontlic,encoding='utf-8')
+def font_copyright(data):
+ count=struct.unpack('>H',data[4:6])[0]
+ for i in range(count):
+  tag,_,offset,length=struct.unpack('>4sIII',data[12+i*16:28+i*16])
+  if tag!=b'name':continue
+  table=data[offset:offset+length];_,n,start=struct.unpack('>HHH',table[:6]);values=[]
+  for j in range(n):
+   platform,enc,lang,name,size,pos=struct.unpack('>HHHHHH',table[6+j*12:18+j*12])
+   if name==0:
+    values.append(table[start+pos:start+pos+size].decode('utf-16-be' if platform in [0,3] else 'latin1',errors='replace'))
+  return ' / '.join(dict.fromkeys(values))
+ raise ValueError('Font copyright absent')
+for key,path in [('font','Fonts/NotoSans/NotoSans-Regular.ttf'),('font-bold','Fonts/NotoSans/NotoSans-Bold.ttf')]:
+ add(key,path,'Apache-2.0',font_copyright(get(path)),source+'/tree/master/Resources/Fonts/NotoSans')
+(out/'credits.json').write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
+(out/'bundle.js').write_text('window.SS14_UI_ASSETS='+json.dumps(assets)+';window.SS14_UI_CREDITS='+json.dumps(records,ensure_ascii=False)+';',encoding='utf-8')
+print('Original UI assets',len(assets),'bundle bytes',(out/'bundle.js').stat().st_size)
+# Source-provided FTL only; do not invent translations or rename the controls.
+locale={}
+paths=[p for p, in c.execute('select Path from ContentManifest where VersionId=?',(VERSION,)) if p.startswith('Locale/en-US/') and p.endswith('.ftl')]
+for p in paths:
+ for line in get(p).decode(errors='replace').splitlines():
+  if line and not line[0].isspace() and ' = ' in line and not line.startswith('#'):
+   k,v=line.split(' = ',1);locale[k.strip()]=v
+needed=set()
+sources={}
+for file in (root/'upstream-ui').rglob('*'):
+ if file.is_file():
+  text=file.read_text(encoding='utf-8-sig')
+  if file.suffix=='.xaml':sources[file.relative_to(root/'upstream-ui').as_posix()]=text
+  needed.update(re.findall(r"\{Loc\s+'?([\w-]+)",text))
+  if file.suffix=='.ftl':
+   for line in text.splitlines():
+    if line and not line[0].isspace() and ' = ' in line and not line.startswith('#'):
+     k,v=line.split(' = ',1);locale[k.strip()]=v
+prefixes=['ui-options-tab','ui-escape','chat-manager','chat-channel','chat-box','changelog','item-status','ui-options-title','main-menu']
+locale={k:v for k,v in locale.items() if k in needed or any(k.startswith(p) for p in prefixes)}
+(out/'locale.js').write_text('window.SS14_LOCALE='+json.dumps(locale,ensure_ascii=False)+';',encoding='utf-8')
+(out/'sources.js').write_text('window.SS14_UI_SOURCES='+json.dumps(sources,ensure_ascii=False)+';',encoding='utf-8')
+def node(n):
+ return {'type':n.tag.split('}')[-1], 'attributes':{k.split('}')[-1]:v for k,v in n.attrib.items()}, 'children':[node(c) for c in n]}
+(out/'layouts.js').write_text('window.SS14_UI_LAYOUTS='+json.dumps({k:node(ET.fromstring(v)) for k,v in sources.items()},ensure_ascii=False)+';',encoding='utf-8')
+import yaml
+templates=[]
+for doc in yaml.safe_load_all(get('Prototypes/InventoryTemplates/__merged.yml').decode()):
+ if isinstance(doc,list):templates.extend(doc)
+human=next(t for t in templates if t.get('id')=='human')
+(out/'inventory-template.json').write_text(json.dumps(human,ensure_ascii=False,indent=2),encoding='utf-8')
+with (out/'layouts.js').open('a',encoding='utf-8') as f:f.write('window.SS14_INVENTORY_TEMPLATE='+json.dumps(human,ensure_ascii=False)+';')
+print('Original locale entries',len(locale),'XAML files',len(sources))

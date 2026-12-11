@@ -1,0 +1,3 @@
+# Needed only for cache import; browser runtime has no npm dependencies.
+Pillow>=10
+PyYAML>=6.0,<7

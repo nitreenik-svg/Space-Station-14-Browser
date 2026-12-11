@@ -1,0 +1,91 @@
+'use strict';
+/* Browser compatibility layer for the upstream XAML controls retained in upstream-ui/.
+   Layout, control order and localization are read from those source files.
+   This does not emulate a connected server or claim unported controls work. */
+const UI=window.SS14_UI_ASSETS, FT=window.SS14_LOCALE, SOURCES=window.SS14_UI_SOURCES;
+const root=document.getElementById('ss14-root'), windows=document.getElementById('window-layer');
+const paths={main:'Content.Client/MainMenu/UI/MainMenuControl.xaml',escape:'Content.Client/Options/UI/EscapeMenu.xaml',options:'Content.Client/Options/UI/OptionsMenu.xaml'};
+const fonts=document.createElement('style');fonts.textContent=`@font-face{font-family:NotoSS14;src:url('${UI.font}')}@font-face{font-family:NotoSS14;font-weight:700;src:url('${UI['font-bold']}')}`;document.head.append(fonts);
+function loc(value=''){const m=value.match(/^\{Loc\s+'?([\w-]+)'?\s*\}$/);return m?(FT[m[1]]??m[1]):value;}
+function lookup(key){return FT[key]??key;}
+function xml(path){const data=window.SS14_UI_LAYOUTS[path];if(!data)throw Error('Missing upstream layout: '+path);function wrap(n){return {localName:n.type,getAttribute:key=>n.attributes[key]??null,children:n.children.map(wrap)};}return wrap(data);}
+function el(tag,cls){const n=document.createElement(tag);if(cls)n.className=cls;return n;}
+function button(text,action){const b=el('button');b.textContent=text;if(action)b.onclick=action;return b;}
+const unsupported=new Set();
+function renderNode(node){
+ const type=node.localName,a=name=>node.getAttribute(name);let n;
+ switch(type){
+ case 'Button':n=button(loc(a('Text')||''));break;
+ case 'ChangelogButton':n=button(lookup('changelog-button'));break;
+ case 'CheckBox':n=el('label','x-check');{const i=el('input');i.type='checkbox';i.disabled=true;n.append(i,document.createTextNode(loc(a('Text')||'')));}break;
+ case 'LineEdit':n=el('input','x-lineedit');n.value=a('Text')||'';n.placeholder=loc(a('PlaceHolder')||'');n.setAttribute('aria-label',loc(a('PlaceHolder')||a('Name')||''));break;
+ case 'Label':n=el('span','x-label');n.textContent=loc(a('Text')||'');break;
+ case 'TextureRect':n=el('img');n.alt='';break;
+ case 'ParallaxControl':n=el('div','parallax');n.style.backgroundImage=`url('${UI.parallax}')`;break;
+ case 'GridContainer':n=el('div','x-grid');n.style.gridTemplateColumns=`repeat(${a('Columns')||2},auto)`;break;
+ case 'BoxContainer':n=el('div','x-box '+(a('Orientation')==='Vertical'?'vertical':'horizontal'));break;
+ case 'PanelContainer':n=el('div','x-panel');break;
+ case 'ScrollContainer':n=el('div','x-scroll');break;
+ case 'Separator':n=el('div','LowDivider');break;
+ case 'OptionDropDown':case 'OptionSlider':case 'OptionIntInput':case 'OptionColorSlider':
+ n=el('label','x-option');{const title=el('span');title.textContent=loc(a('Title')||'');n.append(title);const i=el(type==='OptionDropDown'?'select':'input');if(type!=='OptionDropDown')i.type=type==='OptionIntInput'?'number':'range';i.disabled=true;i.setAttribute('aria-label',title.textContent||a('Name')||'');n.append(i);}break;
+ case 'OptionsTabControlRow':n=el('div','options-row');for(const key of ['ui-options-default','ui-options-reset-all','ui-options-apply']){const b=button(lookup(key));b.disabled=true;n.append(b);}break;
+ case 'VoteCallMenuButton':n=button(lookup('ui-vote-menu-button'));n.disabled=true;break;
+ default:n=el('div','x-control');if(!['Control','GraphicsTab','MiscTab','MainMenuControl','EscapeMenu','DefaultWindow','StripeBack'].includes(type))unsupported.add(type);
+ }
+ if(a('Name'))n.dataset.name=a('Name');if(a('StyleIdentifier'))n.dataset.styleid=a('StyleIdentifier');
+ if(a('StyleClasses'))n.classList.add(...a('StyleClasses').split(/\s+/).filter(Boolean));
+ if(a('ToolTip'))n.title=loc(a('ToolTip'));
+ const margin=a('Margin');if(margin){const m=margin.trim().split(/\s+/);const css=m.length===4?[m[1],m[2],m[3],m[0]]:m.length===2?[m[1],m[0]]:m;n.style.margin=css.map(v=>v+'px').join(' ');}
+ if(a('SeparationOverride'))n.style.gap=a('SeparationOverride')+'px';
+ if(a('MinWidth'))n.style.minWidth=a('MinWidth')+'px';
+ if(a('SetWidth'))n.style.width=a('SetWidth')+'px';if(a('SetHeight'))n.style.height=a('SetHeight')+'px';
+ const min=a('MinSize')?.split(' ');if(min){n.style.minWidth=min[0]+'px';n.style.minHeight=min[1]+'px';}
+ if(a('Visible')==='False')n.hidden=true;
+ if(a('HorizontalExpand')==='True'&&type!=='LineEdit')n.style.flexGrow='1';
+ if(a('VerticalExpand')==='True')n.style.flexGrow='1';
+ if(a('HorizontalAlignment')==='Center')n.style.alignSelf='center';
+ if(!['Button','CheckBox','LineEdit','Label','TextureRect','ParallaxControl','OptionDropDown','OptionSlider','OptionIntInput','OptionColorSlider','OptionsTabControlRow'].includes(type))for(const child of node.children){if(child.localName.includes('.'))continue;n.append(renderNode(child));}
+ return n;
+}
+function named(container,name){return container.querySelector(`[data-name="${name}"]`);}
+function dragWindow(w,header){header.onpointerdown=e=>{if(e.target.closest('button'))return;const r=w.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;w.style.transform='none';w.style.left=r.left+'px';w.style.top=r.top+'px';header.setPointerCapture(e.pointerId);header.onpointermove=ev=>{w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,ev.clientX-dx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-27,ev.clientY-dy))+'px';};header.onpointerup=()=>{header.onpointermove=null;header.releasePointerCapture(e.pointerId);};};}
+function openWindow(title,body,cls=''){const w=el('section','nano-window '+cls);w.setAttribute('role','dialog');w.setAttribute('aria-label',title);const h=el('div','window-header'),t=el('span');t.textContent=title;h.append(t,button('×',()=>w.remove()));const b=el('div','window-body');b.append(body);w.append(h,b);windows.append(w);dragWindow(w,h);return w;}
+function showMainMenu(){windows.replaceChildren();root.replaceChildren();const n=renderNode(xml(paths.main));n.classList.add('main-menu');root.append(n);named(n,'Logo').src=UI.logo;named(n,'UsernameBox').value='';
+ named(n,'OptionsButton').onclick=openOptions;named(n,'ChangelogButton').disabled=true;
+ // UDP transport and SS14 authentication are not implemented in this browser client.
+ // Do not pretend that Direct Connect entered a real game or send credentials anywhere.
+ named(n,'DirectConnectButton').disabled=true;named(n,'QuitButton').onclick=()=>{root.replaceChildren();};
+ document.title='Space Station 14';
+}
+function openOptions(){const body=el('div'),strip=el('div','tab-strip'),content=el('div','options-content');body.append(strip,content);
+ const configs=[['MiscTab','ui-options-tab-misc'],['GraphicsTab','ui-options-tab-graphics'],['KeyRebindTab','ui-options-tab-controls'],['AudioTab','ui-options-tab-audio'],['AccessibilityTab','ui-options-tab-accessibility'],['AdminOptionsTab','ui-options-tab-admin']];
+ function activate(name,b){for(const other of strip.children)other.setAttribute('aria-selected',String(other===b));const p='Content.Client/Options/UI/Tabs/'+name+'.xaml';content.replaceChildren(renderNode(xml(p)));bindImplementedOptions(content);}
+ for(const [name,key]of configs){const b=button(lookup(key),()=>activate(name,b));b.setAttribute('role','tab');strip.append(b);}openWindow(lookup('ui-options-title'),body,'options-window');activate(configs[0][0],strip.children[0]);}
+function bindImplementedOptions(container){const fullscreen=named(container,'FullscreenCheckBox')?.querySelector('input');if(fullscreen){fullscreen.disabled=false;fullscreen.checked=!!document.fullscreenElement;fullscreen.onchange=async()=>{try{if(fullscreen.checked)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch{fullscreen.checked=!!document.fullscreenElement;}};}
+ const motion=named(container,'ReducedMotionCheckBox')?.querySelector('input');if(motion){motion.disabled=false;motion.checked=document.body.classList.contains('no-motion');motion.onchange=()=>document.body.classList.toggle('no-motion',motion.checked);}}
+function openEscape(){if(windows.children.length){windows.lastElementChild.remove();return;}const n=renderNode(xml(paths.escape));const w=openWindow(lookup('ui-escape-title'),n);for(const b of n.querySelectorAll('button'))b.disabled=true;
+ const options=named(n,'OptionsButton');options.disabled=false;options.onclick=()=>{w.remove();openOptions();};const disconnect=named(n,'DisconnectButton');disconnect.disabled=false;disconnect.onclick=showMainMenu;const quit=named(n,'QuitButton');quit.disabled=false;quit.onclick=()=>{root.replaceChildren();windows.replaceChildren();};}
+function slot(texture,name){const b=button('',null);b.className='slot';b.dataset.slot=name;b.setAttribute('aria-label',name);const image=el('img');image.src=UI[texture];image.alt='';b.append(image);return b;}
+// Only real hand/equipment state may be supplied by a future game/transport adapter.
+// Empty initial controls deliberately do not invent a character, health values or items.
+function showHUD(){root.replaceChildren();windows.replaceChildren();const screen=el('div','game-screen'),canvas=el('canvas','game-viewport');canvas.id='MainViewport';screen.append(canvas);
+ const top=el('div','top-left'),bar=el('div','top-bar');
+ const topNames=['EscapeButton','GuidebookButton','CharacterButton','EmotesButton','CraftingButton','ActionButton','AHelpButton'];
+ for(const name of topNames){const b=button('');b.dataset.name=name;b.title=name;b.setAttribute('aria-label',name);if(name==='EscapeButton'){b.onclick=openEscape;}else b.disabled=true;bar.append(b);}top.append(bar);screen.append(top);
+ const template=window.SS14_INVENTORY_TEMPLATE;
+ const inventory=el('div','inventory-gui'),grid=el('div','inventory-hotbar');grid.hidden=true;const toggle=slot('toggle','inventory');toggle.onclick=()=>grid.hidden=!grid.hidden;
+ for(const def of template.slots.filter(s=>!s.slotGroup||s.slotGroup==='Default')){const s=slot(def.slotTexture,def.name);s.disabled=true;const [x,y]=String(def.uiWindowPos).split(',').map(Number);s.style.gridColumn=String(x+1);s.style.gridRow=String(4-y);grid.append(s);}inventory.append(grid,toggle);screen.append(inventory);
+ const hotbar=el('div','hotbar-gui');
+ function slotGroup(group){const n=el('div','hands');n.dataset.slotGroup=group;for(const def of template.slots.filter(s=>s.slotGroup===group)){const s=slot(def.slotTexture,def.name);s.disabled=true;n.append(s);}return n;}
+ hotbar.append(slotGroup('SecondHotbar'));
+ for(const side of ['right','hands','left']){if(side==='hands'){const hands=el('div','hands');hands.dataset.name='HandContainer';for(const [texture,name]of [['hand_r','right'],['hand_l','left']]){const b=slot(texture,name);b.onclick=()=>{for(const hand of hands.children){hand.classList.toggle('active',hand===b);hand.setAttribute('aria-pressed',String(hand===b));}};hands.append(b);}hotbar.append(hands);}else{const status=el('div','item-status '+side),image=el('img'),text=el('span');image.src=UI['item_status_'+side];image.alt='';text.textContent=lookup('item-status-not-held');status.append(image,text);hotbar.append(status);}}
+ hotbar.append(slotGroup('MainHotbar'));screen.append(hotbar);
+ const chat=el('section','chat-box');chat.setAttribute('aria-label','Chat');const output=el('div','chat-output');output.setAttribute('role','log');const row=el('div','chat-input-row'),channel=button(lookup('chat-manager-send-say')),input=el('input');input.setAttribute('aria-label','Chat input');input.disabled=true;channel.disabled=true;row.append(channel,input);const handle=el('div','chat-resize');chat.append(output,row,handle);screen.append(chat,el('div','alerts'));root.append(screen);
+ handle.onpointerdown=e=>{const start=chat.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;handle.setPointerCapture(e.pointerId);handle.onpointermove=ev=>{chat.style.width=Math.max(465,Math.min(innerWidth-500,start.width+sx-ev.clientX))+'px';chat.style.height=Math.max(225,Math.min(innerHeight-255,start.height+ev.clientY-sy))+'px';};handle.onpointerup=()=>{handle.onpointermove=null;handle.releasePointerCapture(e.pointerId);};};
+ return screen;
+}
+document.addEventListener('keydown',e=>{if(e.code==='Escape'){e.preventDefault();if(windows.children.length)windows.lastElementChild.remove();else if(root.querySelector('.game-screen'))openEscape();}});
+window.SS14_UI_PORT={showMainMenu,showHUD,openOptions,get unsupportedControls(){return [...unsupported];}};
+// The HUD route is a developer layout fixture, not a fake connected game.
+if(new URLSearchParams(location.search).get('screen')==='hud')showHUD();else showMainMenu();
