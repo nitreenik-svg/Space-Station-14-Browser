@@ -9,7 +9,7 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--cache',type=pathlib.Path,default=pathlib.Path(os.environ.get('LOCALAPPDATA',''))/'Space Station 14/launcher/content.db')
 parser.add_argument('--zstd',type=pathlib.Path,default=pathlib.Path(os.environ.get('ProgramFiles(x86)',r'C:\Program Files (x86)'))/'Steam/steamapps/common/Space Station 14 Playtest/bin_x64/zstd.dll')
 parser.add_argument('--version',type=int)
-args=parser.parse_args()
+args,extra_args=parser.parse_known_args()
 if not args.cache.is_file():raise FileNotFoundError('SS14 launcher cache not found; supply --cache')
 c=sqlite3.connect(args.cache.resolve().as_uri()+'?mode=ro&immutable=1',uri=True)
 VERSION=args.version

@@ -3,8 +3,12 @@
   "retrieved": "2026-12-11",
   "referenceCommit": "b99a375be8c7b69f9dcc119ee753e03f751ae853",
   "license": "MIT",
-  "changes": "UTF-8 BOM removed from retained text snapshots. Browser compatibility changes are separate in ui-port.js/css.",
+  "changes": "Text snapshots may normalize UTF-8 BOM, CRLF and terminal newlines. Verification ignores only those formatting differences. Browser compatibility changes are separate in ui-port.js/css.",
   "files": [
+    {
+      "path": "RobustToolbox/Robust.Shared.Maths/Color.cs",
+      "sha256": "5b4879aa5f86e0ae8e0087a0ccc4e24fee0761795d50ffb0c52bba8491c9adc5"
+    },
     {
       "path": "Resources/Locale/en-US/HUD/game-hud.ftl",
       "sha256": "0372d53817538839a837de150e1cd0679425291af4d54011864eeb62b1a22aff"
@@ -18,6 +22,26 @@
       "sha256": "062524fa1f53614af3045a7c1529df028bc956f7400f51630d3850aaa039f1bc"
     },
     {
+      "path": "Content.Client/Guidebook/DocumentParsingManager.cs",
+      "sha256": "cffb47c7cba9113b2b26b4d8b6f5c9f2fdf76d6e569b5209fa27b83f7c3cf570"
+    },
+    {
+      "path": "Content.Client/Guidebook/DocumentParsingManager.static.cs",
+      "sha256": "8105c50a6783e65ac4343b98bb9853127724bad2246b0bb5fd63c94f5df3b659"
+    },
+    {
+      "path": "Content.Client/Stylesheets/CommonStylesheet.cs",
+      "sha256": "670c8d8c49fd29f92bd25fb3c42591ddd251abfbb92abd886e6a89008813f789"
+    },
+    {
+      "path": "Content.Client/UserInterface/Controls/FancyWindow.xaml",
+      "sha256": "9bc0b57f1f57ecc9b0263dfb0b74d2f0095ccb382007f39fe089c80711a73735"
+    },
+    {
+      "path": "Content.Client/UserInterface/Controls/FancyWindow.xaml.cs",
+      "sha256": "9b5787c59d5369e9a2b5f848615d24a9db9900507b5209a825a36f066f96742b"
+    },
+    {
       "path": "Content.Client/UserInterface/Controls/SlotControl.cs",
       "sha256": "aa6a83b2c3945ce9f942382defc934b6f07a6115230eca4688b8ef8f55488397"
     },
@@ -28,6 +52,10 @@
     {
       "path": "Content.Client/UserInterface/Screens/DefaultGameScreen.xaml.cs",
       "sha256": "133d8a02c34c2a03d2edada41188719fe46994a42972646f1354ff29bb9caae9"
+    },
+    {
+      "path": "Content.Client/UserInterface/Screens/InGameScreen.cs",
+      "sha256": "9cefa63790c2c3e35cdd5f2bbe9dadea6cb14e46f44e48e3301ae4d95b6be37d"
     },
     {
       "path": "Content.Client/UserInterface/Systems/MenuBar/Widgets/GameTopMenuBar.xaml",
@@ -50,6 +78,14 @@
       "sha256": "071d3399a206ff16198e7b769386c6255678689906727d19a38ec4da656149f8"
     },
     {
+      "path": "Content.Client/UserInterface/Systems/Character/Windows/CharacterWindow.xaml",
+      "sha256": "72a48dcf699e53624d0640c3c79a22ba7f65e8f731adea95119e70009bd516fb"
+    },
+    {
+      "path": "Content.Client/Stylesheets/Colorspace/ColorExtensions.cs",
+      "sha256": "8dc49c21a8e1175b59857be73a44aed436a0564751ee857800cc01a6823a73a3"
+    },
+    {
       "path": "Content.Client/Stylesheets/Palette/ColorPalette.cs",
       "sha256": "7b948873f47f3628d5813aff39581f5225d34cc026add13137481db9dc3352c6"
     },
@@ -62,8 +98,20 @@
       "sha256": "d0cb9f79a5ee4eaa51c1657513cd316624b771f0af8f96595a7414c63b93c3d1"
     },
     {
+      "path": "Content.Client/Stylesheets/Sheetlets/CheckboxSheetlet.cs",
+      "sha256": "85773e273f3c2285ab65846f37acc09fbaa4d557db7f95096e266d3ff2603028"
+    },
+    {
+      "path": "Content.Client/Stylesheets/Sheetlets/LineEditSheetlet.cs",
+      "sha256": "0e0f02257af19d68bc7ee0c6d2e3fb336fa65ce12136ccc2f05149d3915b66f1"
+    },
+    {
       "path": "Content.Client/Stylesheets/Sheetlets/PanelSheetlet.cs",
       "sha256": "8187d07c4b5b901e571cd12d1b8af59501bdf1852d9f74f9fc06dc6e3ee3d68b"
+    },
+    {
+      "path": "Content.Client/Stylesheets/Sheetlets/SliderSheetlet.cs",
+      "sha256": "b677168eccdc9cbf6c76b4374a4e359da03dbf864e3141053b725fdafc1fb3d4"
     },
     {
       "path": "Content.Client/Stylesheets/Sheetlets/WindowSheetlet.cs",
@@ -116,6 +164,22 @@
     {
       "path": "Content.Client/MainMenu/UI/MainMenuSheetlet.cs",
       "sha256": "a89709f95367eab146342495927a397641e7038daf6fd67ac1a375e60b9d170d"
+    },
+    {
+      "path": "Content.Client/Lobby/UI/LobbyGui.xaml",
+      "sha256": "7aa3b7e35574615bd4641499a7ac059a72a2decb21d410f46e85af203fed1823"
+    },
+    {
+      "path": "Content.Client/Guidebook/Controls/GuidebookWindow.xaml",
+      "sha256": "66f0aa1abd46d4f9166c763fbe3ffd400bbf6ba7534b7678fc8e2dbc657953a9"
+    },
+    {
+      "path": "Content.Client/Guidebook/Controls/GuidebookWindow.xaml.cs",
+      "sha256": "e1cce4357dd3c2a6da44d066145fc9cd3e9cdc7cf1a351c86fe0bec711ee2cc1"
+    },
+    {
+      "path": "Content.Client/Construction/UI/ConstructionMenu.xaml",
+      "sha256": "ab04d7de83e41dd88d63a7a7034d902edfea266d1e1bba9e298b643f64640be4"
     }
   ]
 }

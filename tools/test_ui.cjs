@@ -14,7 +14,7 @@ class E{
 const root=new E('main'),layer=new E('div'),head=new E('head'),body=new E('body');body.append(root,layer);
 const document={head,body,documentElement:new E('html'),getElementById:id=>id==='ss14-root'?root:layer,createElement:t=>new E(t),createTextNode:t=>{const e=new E('#text');e.textContent=t;return e;},addEventListener(){}};
 const context={window:{},document,location:{search:''},URLSearchParams,innerWidth:1920,innerHeight:1080,console};vm.createContext(context);
-const base=path.resolve(__dirname,'..');for(const name of ['assets/ui/bundle.js','assets/ui/locale.js','assets/ui/layouts.js','ui-port.js'])vm.runInContext(fs.readFileSync(path.join(base,name),'utf8'),context);
+const base=path.resolve(__dirname,'..');for(const name of ['assets/ui/bundle.js','assets/ui/locale.js','assets/ui/layouts.js','ui-color.js','ui-port.js'])vm.runInContext(fs.readFileSync(path.join(base,name),'utf8'),context);
 const api=context.window.SS14_UI_PORT,named=(p,n)=>p.querySelector(`[data-name="${n}"]`);
 assert(root.querySelector('.main-menu'));assert.equal(named(root,'Logo').src,context.window.SS14_UI_ASSETS.logo);
 assert.equal(named(root,'UsernameBox').value,'','no invented player identity');assert(named(root,'DirectConnectButton').disabled,'do not fake an implemented transport');
@@ -31,5 +31,8 @@ assert.equal(root.querySelector('.inventory-hotbar').children.length,9);assert(r
 const toggle=root.querySelector('[data-slot="inventory"]');toggle.onclick();assert(!root.querySelector('.inventory-hotbar').hidden);
 assert(root.querySelector('.chat-input-row').querySelector('input').disabled);assert.equal(root.querySelector('.chat-output').textContent,'');
 assert.deepEqual(Array.from(api.unsupportedControls),[]);
-const credits=JSON.parse(fs.readFileSync(path.join(base,'assets/ui/credits.json'),'utf8'));assert.equal(credits.length,26);assert(credits.every(c=>c.copyright&&c.license&&c.source&&c.sha256));assert(credits.some(c=>c.license.includes('-NC-')));
-console.log('PASS: original XAML controls/order, original labels, options tabs, implementation boundaries, original human inventory groups, no custom scenario/identity, HUD toggle, asset provenance (26 files).');
+const credits=JSON.parse(fs.readFileSync(path.join(base,'assets/ui/credits.json'),'utf8'));assert(credits.length>=49);assert(credits.every(c=>c.copyright&&c.license&&c.source&&c.sha256));assert(credits.some(c=>c.license.includes('-NC-')));assert(credits.filter(c=>c.key.startsWith('nano-')).every(c=>c.historicalGitBlob));
+const P=context.window.SS14_PALETTE;for(const h of ['#4f5376','#545562','#3c854a','#b62124','#a88b5e']){const rgb=P.fromHex(h),back=P.fromLab(P.toLab(rgb));back.forEach((v,i)=>assert(Math.abs(v-rgb[i])<1e-6,'original color space round trip'));}
+assert(P.navy.element.every(x=>x>=0&&x<=1));assert(P.navy.background.every(x=>x>=0&&x<=1));
+assert(root.querySelector('[data-name="EscapeButton"]').querySelector('img'),'original menu icon must be rendered');
+console.log('PASS: original XAML controls/order, labels, tabs, implementation boundaries, inventory groups, no custom scenario/identity, HUD toggle, historical asset hashes, original palette math.');

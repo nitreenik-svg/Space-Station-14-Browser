@@ -27,10 +27,13 @@ custom sandbox is excluded from the new entry point.
 
 ## Still blocking original UI parity
 
-- Toolbar icon attribution and Nano theme asset licensing must be verified
-  per source file. They are not replaced with invented icons.
-- Native texture stylebox rendering, exact palette/color-space transformations,
-  UI scaling and font fallback metrics are not fully implemented.
+- Seven toolbar icons are now sourced from original files, with historical
+  source-blob evidence, public-domain attribution, or Lorc CC-BY-3.0 provenance.
+- Original Nano button/window/input/checkbox/slider textures now replace the
+  approximate button shapes. Matching historical Git blobs and notices are
+  retained. Exact raster/UI scaling and visual equivalence still need testing.
+- Original OKLab/gamut-clipping palette calculations are translated and tested;
+  font fallback metrics and device-scale pixel equivalence remain outstanding.
 - Main-menu parallax uses one attributed original Snowball background layer;
   the full procedural/generated parallax renderer is not yet ported.
 - Server/lobby, character editor, construction, guidebook, storage, alerts,
@@ -39,6 +42,11 @@ custom sandbox is excluded from the new entry point.
   the same native SS14 revision.
 
 ## Game/engine not yet ported
+
+The complete original content repository and its matching RobustToolbox revision
+are pinned in reference-lock.json and an original source submodule. The reference
+build workflow builds the original native client/server; this is a baseline check,
+not a browser port. Its success must be checked before relying on the build.
 
 RobustToolbox client/server systems, network transport and authentication,
 original map loading, full prototype resolution, rendering layers, lighting,

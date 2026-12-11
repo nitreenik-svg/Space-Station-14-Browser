@@ -22,6 +22,29 @@ assert 'CC-BY-SA-4.0' in logo and 'AftrLite' in logo
 add('logo','Textures/Logo/logo.png','CC-BY-SA-4.0','By AftrLite','https://github.com/space-wizards/space-station-14/pull/44473/')
 add('parallax','Textures/Parallaxes/SnowballParallaxBG.png','CC-BY-3.0','By ketufaispikinut','https://github.com/ketufaispikinut')
 (out/'parallax-attributions.yml').write_bytes(get('Textures/Parallaxes/attributions.yml'))
+evidence=json.loads((out/'historical-evidence.json').read_text(encoding='utf-8'))
+for entry in evidence['nano']['files']:
+ path='Textures/Interface/Nano/'+entry['name']
+ try:data=get(path)
+ except KeyError:continue
+ gitsha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+ if gitsha!=entry['sha']:continue # A historical grant is never assumed to cover a changed file.
+ key='nano-'+entry['name']
+ add(key,path,'MIT','Copyright (c) 2017 Space Wizards Federation',source+'/blob/'+evidence['nano']['commit']+'/'+entry['path'],'Exact Git blob match to the retained historical MIT distribution; see historical-evidence.json and third_party/SS14-2020-MIT.txt.')
+ records[-1]['historicalGitBlob']=gitsha
+buttonkey='nano-button.svg.96dpi.png'
+buttonim=Image.open(__import__('io').BytesIO(get('Textures/Interface/Nano/button.svg.96dpi.png')))
+for key,box in [('button-open-left',(10,0,24,24)),('button-open-right',(0,0,14,24)),('button-open-both',(10,0,13,24))]:
+ raw=__import__('io').BytesIO();buttonim.crop(box).save(raw,format='PNG')
+ assets[key]='data:image/png;base64,'+base64.b64encode(raw.getvalue()).decode()
+ records.append(dict(key=key,path='Textures/Interface/Nano/button.svg.96dpi.png',license='MIT',copyright='Copyright (c) 2017 Space Wizards Federation',source=source+'/blob/'+evidence['nano']['commit']+'/Resources/Textures/Interface/Nano/button.svg.96dpi.png',changes='Original texture cropped to the exact AtlasTexture rectangle specified by ButtonSheetlet.cs: '+str(box),sha256=hashlib.sha256(raw.getvalue()).hexdigest(),derivedFrom=buttonkey))
+for entry in evidence['icons']['sourceFiles']:
+ if entry['name'] not in ['character.svg','fist.svg','gavel.svg','hamburger.svg','hammer.svg','sandbox.svg','info.svg']:continue
+ path='Textures/Interface/'+entry['name']+'.192dpi.png'
+ add('icon-'+entry['name'].removesuffix('.svg'),path,'MIT','Copyright (c) 2017 Space Wizards Federation',source+'/blob/'+entry.get('commit',evidence['icons']['commit'])+'/'+entry['path'],'Original 192-DPI rasterized PNG; its unchanged source SVG Git blob is recorded in historical-evidence.json. Historical source distributed under retained MIT notice.')
+ records[-1]['sourceSVGBlob']=entry['sha']
+add('icon-information','Textures/Interface/VerbIcons/information.svg.192dpi.png','LicenseRef-Public-Domain','Public-domain icons from apancik/public-domain-icons; supplied by SS14 VerbIcons ATTRIBUTION.txt','https://github.com/apancik/public-domain-icons','Original PNG. Supplied attribution retained in third_party/VERB-ICONS-ATTRIBUTION.txt.')
+add('icon-emotes','Textures/Interface/emotes.svg.192dpi.png','CC-BY-3.0','Icons made by Lorc','https://game-icons.net/1x1/lorc/duality-mask.html','Original SS14 rasterization. Foreground path verified against Lorc duality-mask.svg; black background removed by SS14. See third_party/EMOTES-ATTRIBUTION.txt.')
 fontlic=get('Fonts/NotoSans/LICENSE.txt').decode();(out/'FONT-LICENSE.txt').write_text(fontlic,encoding='utf-8')
 def font_copyright(data):
  count=struct.unpack('>H',data[4:6])[0]

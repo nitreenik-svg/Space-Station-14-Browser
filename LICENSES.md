@@ -66,9 +66,22 @@ attribution and ShareAlike; the code's MIT license does not remove those terms.
 - Original UI code is MIT, with the notice in `third_party/SS14-MIT.txt`.
   Source snapshots and provenance are under `upstream-ui/`.
 
-No unattributed Nano texture or toolbar icon has been silently replaced with
-invented artwork. Missing icons and exact theme rendering are outstanding work,
-recorded in PORT_STATUS.md.
+Unchanged Nano textures are also included from the historical MIT distribution
+at ae41d03ec6158e72450c9c045875a11e14fabd74. Their exact Git blob hashes match
+the retained evidence in assets/ui/historical-evidence.json. The historical
+MIT notice is in third_party/SS14-2020-MIT.txt. Cropped button variants use the
+exact AtlasTexture rectangles specified by ButtonSheetlet.cs; transformations
+are recorded separately. Historical SVG evidence covers unchanged toolbar
+sources, whose original SS14 rasterizations are included.
+
+The information icon retains the supplied public-domain notice from SS14
+VerbIcons/ATTRIBUTION.txt, copied into third_party/VERB-ICONS-ATTRIBUTION.txt.
+The emotes foreground matches Lorc's Duality Mask path and is CC-BY-3.0;
+see third_party/EMOTES-ATTRIBUTION.txt for the required credit and modifications.
+Robust palette conversion code retains third_party/ROBUST-MIT.txt.
+
+No missing asset is replaced with invented artwork. Native/browser visual
+equivalence and remaining original windows are still outstanding work.
 
 This package includes only the resources enumerated in the credits. It does
 not claim a license audit of the full upstream game or any other server fork.

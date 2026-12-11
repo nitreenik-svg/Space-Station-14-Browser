@@ -1,0 +1,34 @@
+name: Original SS14 reference build
+on:
+  workflow_dispatch:
+  push:
+    branches: [original-ui-port]
+    paths:
+      - reference-lock.json
+      - .gitmodules
+      - original/space-station-14
+      - .github/workflows/original-reference.yml
+      - tools/verify_reference.py
+permissions:
+  contents: read
+jobs:
+  native-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Content.Client, Content.Server]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Verify original revision lock
+        run: python3 tools/verify_reference.py
+      - name: Build original native reference
+        working-directory: original/space-station-14
+        run: dotnet build ${{ matrix.project }}/${{ matrix.project }}.csproj --configuration Release

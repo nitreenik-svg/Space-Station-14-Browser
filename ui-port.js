@@ -6,13 +6,18 @@ const UI=window.SS14_UI_ASSETS, FT=window.SS14_LOCALE, SOURCES=window.SS14_UI_SO
 const root=document.getElementById('ss14-root'), windows=document.getElementById('window-layer');
 const paths={main:'Content.Client/MainMenu/UI/MainMenuControl.xaml',escape:'Content.Client/Options/UI/EscapeMenu.xaml',options:'Content.Client/Options/UI/OptionsMenu.xaml'};
 const fonts=document.createElement('style');fonts.textContent=`@font-face{font-family:NotoSS14;src:url('${UI.font}')}@font-face{font-family:NotoSS14;font-weight:700;src:url('${UI['font-bold']}')}`;document.head.append(fonts);
+const themeValues={};
+for(const [name,key]of Object.entries({'nt-button':'nano-button.svg.96dpi.png','nt-open-left':'button-open-left','nt-open-right':'button-open-right','nt-open-both':'button-open-both','nt-window-header':'nano-window_header.png','nt-window-background':'nano-window_background.png','nt-lineedit':'nano-lineedit.png','nt-checkbox-on':'nano-checkbox_checked.svg.96dpi.png','nt-checkbox-off':'nano-checkbox_unchecked.svg.96dpi.png','nt-slider-fill':'nano-slider_fill.svg.96dpi.png','nt-slider-outline':'nano-slider_outline.svg.96dpi.png','nt-slider-grabber':'nano-slider_grabber.svg.96dpi.png','nt-tabs':'nano-tabcontainer_panel.png','nt-stripe':'nano-stripeback.svg.96dpi.png'})){if(UI[key])themeValues['--'+name]=`url('${UI[key]}')`;}
+const P=window.SS14_PALETTE;
+for(const [key,value]of Object.entries({'--element':P.navy.element,'--hover':P.navy.hover,'--pressed':P.green.pressed,'--disabled':P.navy.disabled,'--panel':P.slate.background,'--panel-dark':P.slate.backgroundDark,'--negative':P.red.element,'--negative-hover':P.red.hover,'--negative-pressed':P.red.pressed,'--gold':P.gold.text})){themeValues[key]=P.css(value);}
+const textureStyle=document.createElement('style');textureStyle.textContent=':root{'+Object.entries(themeValues).map(([k,v])=>k+':'+v).join(';')+'}';document.head.append(textureStyle);
 function loc(value=''){const m=value.match(/^\{Loc\s+'?([\w-]+)'?\s*\}$/);return m?(FT[m[1]]??m[1]):value;}
 function lookup(key){return FT[key]??key;}
 function xml(path){const data=window.SS14_UI_LAYOUTS[path];if(!data)throw Error('Missing upstream layout: '+path);function wrap(n){return {localName:n.type,getAttribute:key=>n.attributes[key]??null,children:n.children.map(wrap)};}return wrap(data);}
 function el(tag,cls){const n=document.createElement(tag);if(cls)n.className=cls;return n;}
 function button(text,action){const b=el('button');b.textContent=text;if(action)b.onclick=action;return b;}
 const unsupported=new Set();
-function renderNode(node){
+function renderNode(node,parentOrientation='Vertical'){
  const type=node.localName,a=name=>node.getAttribute(name);let n;
  switch(type){
  case 'Button':n=button(loc(a('Text')||''));break;
@@ -38,14 +43,19 @@ function renderNode(node){
  if(a('ToolTip'))n.title=loc(a('ToolTip'));
  const margin=a('Margin');if(margin){const m=margin.trim().split(/\s+/);const css=m.length===4?[m[1],m[2],m[3],m[0]]:m.length===2?[m[1],m[0]]:m;n.style.margin=css.map(v=>v+'px').join(' ');}
  if(a('SeparationOverride'))n.style.gap=a('SeparationOverride')+'px';
- if(a('MinWidth'))n.style.minWidth=a('MinWidth')+'px';
+ if(a('MinWidth'))n.style.minWidth=a('MinWidth')+'px';if(a('MinHeight'))n.style.minHeight=a('MinHeight')+'px';
+ if(a('MaxWidth'))n.style.maxWidth=a('MaxWidth')+'px';if(a('MaxHeight'))n.style.maxHeight=a('MaxHeight')+'px';
+ if(a('SetSize')){const [w,h]=a('SetSize').split(/\s+/);n.style.width=w+'px';n.style.height=h+'px';}
  if(a('SetWidth'))n.style.width=a('SetWidth')+'px';if(a('SetHeight'))n.style.height=a('SetHeight')+'px';
  const min=a('MinSize')?.split(' ');if(min){n.style.minWidth=min[0]+'px';n.style.minHeight=min[1]+'px';}
- if(a('Visible')==='False')n.hidden=true;
- if(a('HorizontalExpand')==='True'&&type!=='LineEdit')n.style.flexGrow='1';
- if(a('VerticalExpand')==='True')n.style.flexGrow='1';
- if(a('HorizontalAlignment')==='Center')n.style.alignSelf='center';
- if(!['Button','CheckBox','LineEdit','Label','TextureRect','ParallaxControl','OptionDropDown','OptionSlider','OptionIntInput','OptionColorSlider','OptionsTabControlRow'].includes(type))for(const child of node.children){if(child.localName.includes('.'))continue;n.append(renderNode(child));}
+ if(a('Visible')?.toLowerCase()==='false')n.hidden=true;
+ if(a('Disabled')?.toLowerCase()==='true')n.disabled=true;
+ const horizontal=parentOrientation==='Horizontal';
+ if(a(horizontal?'HorizontalExpand':'VerticalExpand')?.toLowerCase()==='true')n.style.flexGrow='1';
+ if(a(horizontal?'VerticalExpand':'HorizontalExpand')?.toLowerCase()==='true')n.style.alignSelf='stretch';
+ const alignment=a(horizontal?'VerticalAlignment':'HorizontalAlignment');
+ if(alignment==='Center')n.style.alignSelf='center';if(alignment==='Left'||alignment==='Top')n.style.alignSelf='flex-start';if(alignment==='Right'||alignment==='Bottom')n.style.alignSelf='flex-end';
+ if(!['Button','CheckBox','LineEdit','Label','TextureRect','ParallaxControl','OptionDropDown','OptionSlider','OptionIntInput','OptionColorSlider','OptionsTabControlRow'].includes(type))for(const child of node.children){if(child.localName.includes('.'))continue;n.append(renderNode(child,a('Orientation')||'Horizontal'));}
  return n;
 }
 function named(container,name){return container.querySelector(`[data-name="${name}"]`);}
@@ -72,7 +82,8 @@ function slot(texture,name){const b=button('',null);b.className='slot';b.dataset
 function showHUD(){root.replaceChildren();windows.replaceChildren();const screen=el('div','game-screen'),canvas=el('canvas','game-viewport');canvas.id='MainViewport';screen.append(canvas);
  const top=el('div','top-left'),bar=el('div','top-bar');
  const topDefinition=xml('Content.Client/UserInterface/Systems/MenuBar/Widgets/GameTopMenuBar.xaml');
- for(const definition of topDefinition.children){const name=definition.getAttribute('Name');if(['AdminButton','SandboxButton'].includes(name))continue;const b=button('');b.dataset.name=name;b.title=loc(definition.getAttribute('ToolTip')||'');b.setAttribute('aria-label',b.title);if(name==='EscapeButton'){b.onclick=openEscape;}else b.disabled=true;bar.append(b);}top.append(bar);screen.append(top);
+ const iconKeys={EscapeButton:'icon-hamburger',CharacterButton:'icon-character',CraftingButton:'icon-hammer',ActionButton:'icon-fist',AHelpButton:'icon-info',GuidebookButton:'icon-information',EmotesButton:'icon-emotes'};
+ for(const definition of topDefinition.children){const name=definition.getAttribute('Name');if(['AdminButton','SandboxButton'].includes(name))continue;const b=button('');b.dataset.name=name;b.title=loc(definition.getAttribute('ToolTip')||'');b.setAttribute('aria-label',b.title);const texture=UI[iconKeys[name]];if(texture){const image=el('img');image.src=texture;image.alt='';b.append(image);}if(name==='EscapeButton'){b.onclick=openEscape;}else b.disabled=true;bar.append(b);}top.append(bar);screen.append(top);
  const template=window.SS14_INVENTORY_TEMPLATE;
  const inventory=el('div','inventory-gui'),grid=el('div','inventory-hotbar');grid.hidden=true;const toggle=slot('toggle','inventory');toggle.onclick=()=>grid.hidden=!grid.hidden;
  for(const def of template.slots.filter(s=>!s.slotGroup||s.slotGroup==='Default')){const s=slot(def.slotTexture,def.name);s.disabled=true;const [x,y]=String(def.uiWindowPos).split(',').map(Number);s.style.gridColumn=String(x+1);s.style.gridRow=String(4-y);grid.append(s);}inventory.append(grid,toggle);screen.append(inventory);
