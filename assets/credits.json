@@ -1,0 +1,161 @@
+{
+  "cacheVersion": [
+    "wizards",
+    "4afa06d5b4be4c553d974d3b2cb07c6448791ba6"
+  ],
+  "assets": [
+    {
+      "asset": "wall",
+      "path": "Textures/Structures/Walls/solid.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "By rye-rice (GitHub) and 20nypercent, modified by AftrLite (GitHub)",
+      "source": "https://github.com/rye-rice/Shiptest/blob/30760c66503e00e13c20c6cc714e9c7df1a52565/icons/turf/walls/wall.dmi, https://github.com/rye-rice/Shiptest/blob/30760c66503e00e13c20c6cc714e9c7df1a52565/icons/turf/walls/rwalls/reinforced_wall.dmi, https://github.com/rye-rice/Shiptest/blob/30760c66503e00e13c20c6cc714e9c7df1a52565/icons/turf/walls/rwalls/reinforced_wall_2.dmi, https://github.com/rye-rice/Shiptest/blob/30760c66503e00e13c20c6cc714e9c7df1a52565/icons/turf/walls/rwalls/reinforced_wall_3.dmi, https://github.com/rye-rice/Shiptest/blob/30760c66503e00e13c20c6cc714e9c7df1a52565/icons/turf/walls/rwalls/reinforced_wall_4.dmi, https://github.com/rye-rice/Shiptest/blob/30760c66503e00e13c20c6cc714e9c7df1a52565/icons/turf/walls/rwalls/reinforced_wall_5.dmi",
+      "sha256": "06d035e17198c389bfa28b42237f4be06a1639f549f273a3476b792c29636e0c",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "door",
+      "path": "Textures/Structures/Doors/Airlocks/Standard/airlock-base.rsic",
+      "license": "CC-BY-SA-4.0",
+      "copyright": "By AftrLite",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Structures/Doors/Airlocks/Standard/airlock-base.rsi",
+      "sha256": "bacdf6c2c52f5b2172c8e77a20894b216ab2f1f91cc2e0606590a1dead114cad",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "body",
+      "path": "Textures/Mobs/Species/Human/parts.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "https://github.com/tgstation/tgstation/blob/8024397cc81c5f47f74cf4279e35728487d0a1a7/icons/mob/human_parts_greyscale.dmi and modified by DrSmugleaf",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Mobs/Species/Human/parts.rsi",
+      "sha256": "6aaa748751f9b7b83d8876f17b77d18579357c04bf4034ac35dd62341715f258",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "hair",
+      "path": "Textures/Mobs/Customization/human_hair.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from https://github.com/tgstation/tgstation/blob/05ec94e46349c35e29ca91e5e97d0c88ae26ad44/icons/mob/species/human/human_face.dmi ,resprited by Alekshhh, a modified by potato1234x, uneven and tailed is drawn by Ubaser, doublebun_long by Emisse, longbundled and bob5 sprited by github:DreamlyJack(624946166152298517), pulato.png made by DreamlyJack, b.png and b_alt.png modified and sprited by KingFroozy (github), long_with_bangs shaped and longbow by Futuristic (and Pyvik) for SS14, cube and baby by CoolioDudio, overeyepigtail by GovnokradZXC, longovereye_highlight edited by TriviaSolari, terminal, terminal_highlight, and terminal_headband sprited by TriviaSolari",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Mobs/Customization/human_hair.rsi",
+      "sha256": "174ddf54c29efe4e7f3f0cc330500443fb4a1ea228b133bd99a861d459abfee2",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "table",
+      "path": "Textures/Structures/Furniture/Tables/generic.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from https://github.com/discordia-space/CEV-Eris/blob/0b3ab17dbad632ddf738b63900ef8df1926bba47/icons/obj/tables.dmi",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Structures/Furniture/Tables/generic.rsi",
+      "sha256": "6a632b6c477fc02af7628fa29e9cf0311a15af16459c596539e8fef819cc4e7d",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "chair",
+      "path": "Textures/Structures/Furniture/chairs.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/11402f6ae62facc2e8bcfa1f8ef5353b26663278, meat.png is CC0-1.0 by EmoGarbage404 (github) for Space Station 14. chair.png and its derrivatives taken from shiptest at commit https://github.com/shiptest-ss13/Shiptest/commit/f761c784812e827960a66cd10aac17ebc6edfac3, palette for chair.png, steel-bench.png and chair-greyscale.png taken from paradise equivalent chairs at commit https://github.com/ParadiseSS13/Paradise/commit/5ce5a66c814c4a60118d24885389357fd0240002, steel by SonicHDC, brass chair.png taken from tgstation at https://github.com/tgstation/tgstation/blob/b7e7779c19b76449c290aaf2150fb93545b1a79a/icons/obj/chairs.dmi, wooden bench by Ko4erga (discord), xeno-chair by juneszalkowska (discord)",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Structures/Furniture/chairs.rsi",
+      "sha256": "a2abef7d07965ec2b228e4595767e8a98128760b130e8f28b0bdc3424ea1dea4",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "plant",
+      "path": "Textures/Structures/Furniture/potted_plants.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from tgstation, plant-26 made by Fazansen(https://github.com/Fazansen), inhand-left and right made by Xeri(https://github.com/Xeri7)",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Structures/Furniture/potted_plants.rsi",
+      "sha256": "a35d8e616e82beeab103723b62356d6820781d22ca9ae9d252e29c3122c4f817",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "computer",
+      "path": "Textures/Structures/Machines/computers.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/bd6873fd4dd6a61d7e46f1d75cd4d90f64c40894. comm_syndie made by Veritius, based on comm. teleporters_station & teleporters_syndicate by TheShuEd. generic_panel_open made by Errant, commit https://github.com/space-wizards/space-station-14/pull/32273, comms_wizard and wizard_key by ScarKy0, request- variants transfer made by EmoGarbage404 (github), xenorobot by Samuka-C (github), ai-fixer-progress and -purge sprites made by chromiumboy, generic_syndie_keys and request-syndie modified from generic_keys and request by SlamBamActionman",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Structures/Machines/computers.rsi",
+      "sha256": "0a6521331c39e5d42da7e3ca778afc9e03134df47e7d17d4b695820657eb42ec",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "crowbar",
+      "path": "Textures/Objects/Tools/crowbar.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/eea0599511b088fdab9d43e562210cdbd51c6a98, cover is edited by Ubaser.",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Objects/Tools/crowbar.rsi",
+      "sha256": "bd3a1bddb7809b62480e7b6c3ebd0773f52751d1991ed35e10d037ab8ff54fcb",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "wrench",
+      "path": "Textures/Objects/Tools/wrench.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from vgstation at commit https://github.com/vgstation-coders/vgstation13/commit/1cdfb0230cc96d0ba751fa002d04f8aa2f25ad7d, storage by EmoGarbage404 (github)",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Objects/Tools/wrench.rsi",
+      "sha256": "e44a12cbc70581cc87ca6d6e374eaa31ef36ba27b24e781f07fbae11b2e2d01b",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "welder",
+      "path": "Textures/Objects/Tools/welder.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/199fffd989d6f7fd6ea9c5188c875137df4f34b8",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Objects/Tools/welder.rsi",
+      "sha256": "1cc6afaf622cb8eae9ad26f8959403a921ea8794178fcd98cb34e412de553204",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "screwdriver",
+      "path": "Textures/Objects/Tools/screwdriver.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from vgstation at https://github.com/vgstation-coders/vgstation13/commit/1cdfb0230cc96d0ba751fa002d04f8aa2f25ad7d",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Objects/Tools/screwdriver.rsi",
+      "sha256": "08e90831fdfce5dc87467158e96672e494314a5a3b4249dff6b68c2e8edf0561",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "cable",
+      "path": "Textures/Objects/Tools/cable-coils.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from tgstation and modified by SweptWasTaken at commit https://github.com/tgstation/tgstation/commit/77608a9f46b06a46f0f6b1be061755f68cc255a3",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Objects/Tools/cable-coils.rsi",
+      "sha256": "6d03ad00e8a73fa457ec8dd5a6f61d7b85664aa25e8400b39cc4132830902f80",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "flashlight",
+      "path": "Textures/Objects/Tools/flashlight.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from vgstation and modified by Swept at https://github.com/vgstation-coders/vgstation13/blob/Bleeding-Edge/icons/obj/lighting.dmi",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Objects/Tools/flashlight.rsi",
+      "sha256": "aa1933fd2582329f1143140595ee4a6ee73134f0e4c350d178195d649a825bb6",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "uniform",
+      "path": "Textures/Clothing/Uniforms/Jumpsuits/Engineering/engineering.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/c838ba21dae97db345e0113f99596decd1d66039, monkey made by brainfood1183 (github) for ss14, folded-equipped-INNERCLOTHING edited by TiniestShark (github)",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Clothing/Uniforms/Jumpsuits/Engineering/engineering.rsi",
+      "sha256": "66165a085700be93cb12814a3566998f509d52926eaa83fcf5e2a18a4f7ee39b",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "boots",
+      "path": "Textures/Clothing/Shoes/Boots/workboots.rsic",
+      "license": "CC-BY-SA-3.0",
+      "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/7e4e9d432d88981fb9bb463970c5b98ce85c0abe",
+      "source": "https://github.com/space-wizards/space-station-14/tree/4afa06d5b4be4c553d974d3b2cb07c6448791ba6/Resources/Clothing/Shoes/Boots/workboots.rsi",
+      "sha256": "c70a5bf3695565d55d5238d604588af3d4b165cf697616c7e63f95ca5de391be",
+      "changes": "RSIC PNG atlas re-encoded as PNG; frames displayed via Canvas. Original RSIC and metadata retained. Character layers may be tinted at runtime under the same asset license."
+    },
+    {
+      "asset": "floor",
+      "path": "Textures/Tiles/Basic/Gray/gray.png",
+      "license": "CC0-1.0",
+      "copyright": "By AftrLite (GitHub)",
+      "source": "https://github.com/space-wizards/space-station-14",
+      "sha256": "813c63c1ea19b402a64144d34350672effe3f7153f57c466c7dcc9b0a74aca7b",
+      "changes": "None; original PNG."
+    }
+  ]
+}
