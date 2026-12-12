@@ -20,7 +20,7 @@ assert(root.querySelector('.main-menu'));assert.equal(named(root,'Logo').src,con
 assert.equal(named(root,'UsernameBox').value,'','no invented player identity');assert(named(root,'DirectConnectButton').disabled,'do not fake an implemented transport');
 assert.deepEqual(Array.from(root.querySelectorAll('button'),b=>b.textContent),['Direct Connect','Changelog','Options','Quit']);
 assert(!root.textContent.includes('Mykyta'));assert(!root.textContent.includes('Вернуть станцию'));assert(!root.querySelector('aside'));
-named(root,'OptionsButton').onclick();const tabs=layer.querySelector('.tab-strip');assert.equal(tabs.children.length,6);
+named(root,'OptionsButton').onclick();assert.equal(named(layer,'CloseButton').querySelector('img').src,context.window.SS14_UI_ASSETS['nano-cross.svg.png']);assert.equal(named(layer,'WindowTitle').textContent,'Game Options');const tabs=layer.querySelector('.tab-strip');assert.equal(tabs.children.length,6);
 assert.deepEqual(Array.from(tabs.children,b=>b.textContent),['General','Graphics','Controls','Audio','Accessibility','Admin']);
 tabs.children[1].onclick();assert.equal(named(layer,'FullscreenCheckBox').querySelector('input').disabled,false);
 assert(named(layer,'VSyncCheckBox').querySelector('input').disabled,'native renderer setting must not pretend to work');

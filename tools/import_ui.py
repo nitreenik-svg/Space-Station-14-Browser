@@ -30,7 +30,7 @@ for entry in evidence['nano']['files']:
  gitsha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
  if gitsha!=entry['sha']:continue # A historical grant is never assumed to cover a changed file.
  key='nano-'+entry['name']
- add(key,path,'MIT','Copyright (c) 2017 Space Wizards Federation',source+'/blob/'+evidence['nano']['commit']+'/'+entry['path'],'Exact Git blob match to the retained historical MIT distribution; see historical-evidence.json and third_party/SS14-2020-MIT.txt.')
+ add(key,path,'MIT','Copyright (c) 2017 Space Wizards Federation',source+'/blob/'+entry.get('commit',evidence['nano']['commit'])+'/'+entry['path'],'Exact Git blob match to the retained historical MIT distribution; see historical-evidence.json and third_party/SS14-2020-MIT.txt.')
  records[-1]['historicalGitBlob']=gitsha
 buttonkey='nano-button.svg.96dpi.png'
 buttonim=Image.open(__import__('io').BytesIO(get('Textures/Interface/Nano/button.svg.96dpi.png')))
@@ -60,6 +60,8 @@ def font_copyright(data):
  raise ValueError('Font copyright absent')
 for key,path in [('font','Fonts/NotoSans/NotoSans-Regular.ttf'),('font-bold','Fonts/NotoSans/NotoSans-Bold.ttf')]:
  add(key,path,'Apache-2.0',font_copyright(get(path)),source+'/tree/master/Resources/Fonts/NotoSans')
+(out/'FONT-TITLE-CREDITS.txt').write_bytes(get('Fonts/Boxfont-round/credits.txt'))
+add('font-title','Fonts/Boxfont-round/Boxfont Round.ttf','CC0-1.0',font_copyright(get('Fonts/Boxfont-round/Boxfont Round.ttf')),'https://fontlibrary.org/en/font/boxfont-round','Original font file; source CC0 notice retained in FONT-TITLE-CREDITS.txt.')
 (out/'credits.json').write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
 (out/'bundle.js').write_text('window.SS14_UI_ASSETS='+json.dumps(assets)+';window.SS14_UI_CREDITS='+json.dumps(records,ensure_ascii=False)+';',encoding='utf-8')
 print('Original UI assets',len(assets),'bundle bytes',(out/'bundle.js').stat().st_size)

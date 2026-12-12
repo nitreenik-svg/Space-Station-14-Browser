@@ -91,6 +91,12 @@
         "name": "window_header.png",
         "sha": "1e78eaf12336c68410aaeab2fa31fbf0fca61170",
         "path": "Resources/Textures/Interface/Nano/window_header.png"
+      },
+      {
+        "name": "cross.svg.png",
+        "path": "Resources/Textures/Interface/Nano/cross.svg.png",
+        "sha": "539f5f23898ba8e1f0a1d91f435b93112f909bd1",
+        "commit": "541ba64c80af8b1f5e7ef756fdecce72067d5a37"
       }
     ]
   },

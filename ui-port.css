@@ -37,3 +37,14 @@ button.negative:active:enabled::before{background:var(--negative-pressed)}
 .x-option input[type=range]{appearance:none;height:26px;background:transparent}
 .x-option input[type=range]::-webkit-slider-runnable-track{height:26px;background:var(--panel-dark);-webkit-mask-box-image:var(--nt-slider-fill) 12 fill / 12px / 0 stretch}
 .x-option input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;background-image:var(--nt-slider-grabber);background-size:26px 26px}
+
+/* FancyWindow hierarchy comes directly from the retained original XAML. */
+.fancy-window-frame{position:relative;display:flex;flex:1;min-height:0}
+.fancy-window-frame>.BackgroundPanel{position:absolute;inset:0;pointer-events:none}
+.fancy-window-frame>.x-box{position:relative;flex:1;min-width:0;min-height:0}
+.fancy-window-frame>.x-box>.x-control:first-child>.WindowHeadingBackground{position:absolute;inset:0;background:var(--panel-dark)}
+.fancy-window-frame>.x-box>.x-control:first-child>.x-box{position:relative;align-items:center;cursor:move}
+.FancyWindowTitle{font-family:BoxfontSS14,sans-serif;font-size:13px;color:var(--gold);overflow:hidden;white-space:nowrap;min-height:0}
+.windowCloseButton{padding:0;min-height:0;background:transparent;flex-shrink:0;clip-path:none}
+.windowCloseButton::before{display:none}
+.windowCloseButton img{display:block;width:22px;height:22px}

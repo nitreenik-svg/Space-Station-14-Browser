@@ -394,6 +394,17 @@
     "historicalGitBlob": "1e78eaf12336c68410aaeab2fa31fbf0fca61170"
   },
   {
+    "key": "nano-cross.svg.png",
+    "path": "Textures/Interface/Nano/cross.svg.png",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2017 Space Wizards Federation",
+    "source": "https://github.com/space-wizards/space-station-14/blob/541ba64c80af8b1f5e7ef756fdecce72067d5a37/Resources/Textures/Interface/Nano/cross.svg.png",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "dbf655cca39f2d4486384b31876607d403781ec6acef2fb95c78be9af8602ec2",
+    "notice": "Exact Git blob match to the retained historical MIT distribution; see historical-evidence.json and third_party/SS14-2020-MIT.txt.",
+    "historicalGitBlob": "539f5f23898ba8e1f0a1d91f435b93112f909bd1"
+  },
+  {
     "key": "button-open-left",
     "path": "Textures/Interface/Nano/button.svg.96dpi.png",
     "license": "MIT",
@@ -539,5 +550,15 @@
     "changes": "Unmodified original file; browser display scaling only.",
     "sha256": "68bdd57a1e1e62663a0b372c7224204b82a89820b9cf30391337f61f0c5e7123",
     "notice": null
+  },
+  {
+    "key": "font-title",
+    "path": "Fonts/Boxfont-round/Boxfont Round.ttf",
+    "license": "CC0-1.0",
+    "copyright": "Public Domain",
+    "source": "https://fontlibrary.org/en/font/boxfont-round",
+    "changes": "Unmodified original file; browser display scaling only.",
+    "sha256": "271f448c066d6f5cb84c5b41251130faee23a3a37c3961a797f67cb8b3f3b3c4",
+    "notice": "Original font file; source CC0 notice retained in FONT-TITLE-CREDITS.txt."
   }
 ]

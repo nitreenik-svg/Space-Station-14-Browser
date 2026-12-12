@@ -5,7 +5,7 @@
 const UI=window.SS14_UI_ASSETS, FT=window.SS14_LOCALE, SOURCES=window.SS14_UI_SOURCES;
 const root=document.getElementById('ss14-root'), windows=document.getElementById('window-layer');
 const paths={main:'Content.Client/MainMenu/UI/MainMenuControl.xaml',escape:'Content.Client/Options/UI/EscapeMenu.xaml',options:'Content.Client/Options/UI/OptionsMenu.xaml'};
-const fonts=document.createElement('style');fonts.textContent=`@font-face{font-family:NotoSS14;src:url('${UI.font}')}@font-face{font-family:NotoSS14;font-weight:700;src:url('${UI['font-bold']}')}`;document.head.append(fonts);
+const fonts=document.createElement('style');fonts.textContent=`@font-face{font-family:NotoSS14;src:url('${UI.font}')}@font-face{font-family:NotoSS14;font-weight:700;src:url('${UI['font-bold']}')}@font-face{font-family:BoxfontSS14;src:url('${UI['font-title']}')}`;document.head.append(fonts);
 const themeValues={};
 for(const [name,key]of Object.entries({'nt-button':'nano-button.svg.96dpi.png','nt-open-left':'button-open-left','nt-open-right':'button-open-right','nt-open-both':'button-open-both','nt-window-header':'nano-window_header.png','nt-window-background':'nano-window_background.png','nt-lineedit':'nano-lineedit.png','nt-checkbox-on':'nano-checkbox_checked.svg.96dpi.png','nt-checkbox-off':'nano-checkbox_unchecked.svg.96dpi.png','nt-slider-fill':'nano-slider_fill.svg.96dpi.png','nt-slider-outline':'nano-slider_outline.svg.96dpi.png','nt-slider-grabber':'nano-slider_grabber.svg.96dpi.png','nt-tabs':'nano-tabcontainer_panel.png','nt-stripe':'nano-stripeback.svg.96dpi.png'})){if(UI[key])themeValues['--'+name]=`url('${UI[key]}')`;}
 const P=window.SS14_PALETTE;
@@ -21,6 +21,7 @@ function renderNode(node,parentOrientation='Vertical'){
  const type=node.localName,a=name=>node.getAttribute(name);let n;
  switch(type){
  case 'Button':n=button(loc(a('Text')||''));break;
+ case 'TextureButton':n=button('');if(a('Name')==='CloseButton'){const image=el('img');image.src=UI['nano-cross.svg.png'];image.alt='';n.append(image);n.setAttribute('aria-label','Close');}break;
  case 'ChangelogButton':n=button(lookup('changelog-button'));break;
  case 'CheckBox':n=el('label','x-check');{const i=el('input');i.type='checkbox';i.disabled=true;n.append(i,document.createTextNode(loc(a('Text')||'')));}break;
  case 'LineEdit':n=el('input','x-lineedit');n.value=a('Text')||'';n.placeholder=loc(a('PlaceHolder')||'');n.setAttribute('aria-label',loc(a('PlaceHolder')||a('Name')||''));break;
@@ -36,7 +37,7 @@ function renderNode(node,parentOrientation='Vertical'){
  n=el('label','x-option');{const title=el('span');title.textContent=loc(a('Title')||'');n.append(title);const i=el(type==='OptionDropDown'?'select':'input');if(type!=='OptionDropDown')i.type=type==='OptionIntInput'?'number':'range';i.disabled=true;i.setAttribute('aria-label',title.textContent||a('Name')||'');n.append(i);}break;
  case 'OptionsTabControlRow':n=el('div','options-row');for(const key of ['ui-options-default','ui-options-reset-all','ui-options-apply']){const b=button(lookup(key));b.disabled=true;n.append(b);}break;
  case 'VoteCallMenuButton':n=button(lookup('ui-vote-menu-button'));n.disabled=true;break;
- default:n=el('div','x-control');if(!['Control','GraphicsTab','MiscTab','MainMenuControl','EscapeMenu','DefaultWindow','StripeBack'].includes(type))unsupported.add(type);
+ default:n=el('div','x-control');if(!['FancyWindow','Control','GraphicsTab','MiscTab','MainMenuControl','EscapeMenu','DefaultWindow','StripeBack'].includes(type))unsupported.add(type);
  }
  if(a('Name'))n.dataset.name=a('Name');if(a('StyleIdentifier'))n.dataset.styleid=a('StyleIdentifier');
  if(a('StyleClasses'))n.classList.add(...a('StyleClasses').split(/\s+/).filter(Boolean));
@@ -60,7 +61,7 @@ function renderNode(node,parentOrientation='Vertical'){
 }
 function named(container,name){return container.querySelector(`[data-name="${name}"]`);}
 function dragWindow(w,header){header.onpointerdown=e=>{if(e.target.closest('button'))return;const r=w.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;w.style.transform='none';w.style.left=r.left+'px';w.style.top=r.top+'px';header.setPointerCapture(e.pointerId);header.onpointermove=ev=>{w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,ev.clientX-dx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-27,ev.clientY-dy))+'px';};header.onpointerup=()=>{header.onpointermove=null;header.releasePointerCapture(e.pointerId);};};}
-function openWindow(title,body,cls=''){const w=el('section','nano-window '+cls);w.setAttribute('role','dialog');w.setAttribute('aria-label',title);const h=el('div','window-header'),t=el('span');t.textContent=title;h.append(t,button('×',()=>w.remove()));const b=el('div','window-body');b.append(body);w.append(h,b);windows.append(w);dragWindow(w,h);return w;}
+function openWindow(title,body,cls=''){const w=el('section','nano-window '+cls);w.setAttribute('role','dialog');w.setAttribute('aria-label',title);const frame=renderNode(xml('Content.Client/UserInterface/Controls/FancyWindow.xaml'));frame.classList.add('fancy-window-frame');named(frame,'WindowTitle').textContent=title;named(frame,'CloseButton').onclick=()=>w.remove();const b=named(frame,'ContentsContainer');b.classList.add('window-body');b.append(body);w.append(frame);windows.append(w);dragWindow(w,named(frame,'WindowHeader').parentElement);return w;}
 function showMainMenu(){windows.replaceChildren();root.replaceChildren();const n=renderNode(xml(paths.main));n.classList.add('main-menu');root.append(n);named(n,'Logo').src=UI.logo;named(n,'UsernameBox').value='';
  named(n,'OptionsButton').onclick=openOptions;named(n,'ChangelogButton').disabled=true;
  // UDP transport and SS14 authentication are not implemented in this browser client.

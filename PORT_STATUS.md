@@ -1,4 +1,4 @@
-# SS14 browser port — work in progress
+# SS14 browser port - work in progress
 
 This is NOT a complete copy of Space Station 14. No completion of the project,
 gameplay port, or pixel-identical UI is claimed.
@@ -13,7 +13,7 @@ custom sandbox is excluded from the new entry point.
 
 - Original XAML sources are retained under `upstream-ui/` with MIT notice.
 - Main menu control order and labels are generated from upstream XAML and FTL.
-- Original 300×149 logo, Noto Sans regular/bold fonts, slot icons and item-status
+- Original 300x149 logo, Noto Sans regular/bold fonts, slot icons and item-status
   textures are embedded without modifying their source bytes.
 - Main menu panel anchoring follows MainMenuControl.xaml.cs: top 30, right 25.
 - HUD anchoring and slot sizes follow DefaultGameScreen and SlotControl sources.
@@ -24,6 +24,10 @@ custom sandbox is excluded from the new entry point.
 - The HUD developer fixture is available at `ui-port.html?screen=hud`.
   It has no server state and no invented items, character, oxygen or health.
 - Source-based DOM checks pass. They do not establish pixel equivalence.
+- Window hierarchy now uses the original FancyWindow.xaml, Boxfont Round title
+  font and original close texture, rather than a manually constructed header.
+- Guidebook importer preserves all 205 original documents. Thirteen use native
+  pseudo-XAML that a strict XML parser rejects; their raw markup is retained.
 
 ## Still blocking original UI parity
 
@@ -46,7 +50,15 @@ custom sandbox is excluded from the new entry point.
 The complete original content repository and its matching RobustToolbox revision
 are pinned in reference-lock.json and an original source submodule. The reference
 build workflow builds the original native client/server; this is a baseline check,
-not a browser port. Its success must be checked before relying on the build.
+not a browser port. Both pinned native client/server baseline builds passed.
+
+The developer-only browser-host references the unmodified Content.Shared
+project directly. Its .NET 10 WebAssembly publish and actual Chromium runtime
+checks passed on GitHub Actions run 48990079630. The original GasMixture class
+returned standard pressure 101.325 kPa; conservation after RemoveRatio(0.25),
+quarter pressure and immutable mixture checks all passed. These are calls to
+original Content.Shared methods, not reimplemented atmosphere equations.
+This host is not the actual SS14 client and is not connected to a server.
 
 RobustToolbox client/server systems, network transport and authentication,
 original map loading, full prototype resolution, rendering layers, lighting,
@@ -68,3 +80,4 @@ CC-BY-3.0 by ketufaispikinut. Fonts retain Apache 2.0 and embedded copyright.
 See assets/ui/credits.json and original attribution/metadata files.
 
 This is a migration checkpoint, not a release-completion report.
+
