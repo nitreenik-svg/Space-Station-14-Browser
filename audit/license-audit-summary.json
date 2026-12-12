@@ -1,0 +1,114 @@
+{
+  "cacheVersionId": 107,
+  "fork": "wizards",
+  "forkVersion": "4afa06d5b4be4c553d974d3b2cb07c6448791ba6",
+  "scope": "Selected local official content cache only; this is not an audit of the complete upstream source repository.",
+  "summary": {
+    "resources": 5361,
+    "declared": 4163,
+    "noncommercial": 179,
+    "unresolvedOrMissingAuthor": 1198,
+    "licenseCounts": {
+      "CC-BY-SA-3.0": 3275,
+      "CC0-1.0": 420,
+      "UNRESOLVED": 1177,
+      "CC-BY-NC-SA-3.0": 117,
+      "CC-BY-4.0": 75,
+      "CC-BY-3.0": 52,
+      "CC-BY-NC-SA-4.0": 22,
+      "CC-BY-NC-4.0": 31,
+      "CC-BY-SA-4.0": 162,
+      "Custom": 21,
+      "CC-BY-NC-3.0": 9
+    }
+  },
+  "warnings": [
+    {
+      "metadata": "Audio/Ambience/Antag/attributions.yml",
+      "issue": "ambiguous-file-pattern",
+      "pattern": "nukeops_start.ogg, traitor_start.ogg"
+    },
+    {
+      "metadata": "Audio/Ambience/attributions.yml",
+      "issue": "ambiguous-file-pattern",
+      "pattern": "ambiatmos.ogg, ambiatmos2.ogg, ambicave.ogg, ambicha1.ogg, ambicha2.ogg, ambicha3.ogg, ambicha4.ogg, ambidanger.ogg, ambidanger2.ogg, ambigen1.ogg, ambigen2.ogg, ambigen3.ogg, ambigen4.ogg, ambigen5.ogg, ambigen6.ogg, ambigen7.ogg, ambigen8.ogg, ambigen9.ogg, ambigen10.ogg, ambigen11.ogg, ambigen12.ogg, ambigen13.ogg, ambigen14.ogg, ambigen15.ogg, ambiholy.ogg, ambiholy2.ogg, ambiholy3.ogg, ambilava1.ogg, ambilava2.ogg, ambilava3.ogg, ambimaint1.ogg, ambimaint2.ogg, ambimaint3.ogg, ambimaint4.ogg, ambimaint5.ogg, ambimine.ogg, ambimo1.ogg, ambimo2.ogg, ambimystery.ogg, ambinice.ogg, ambiodd.ogg, ambireebe1.ogg, ambireebe3.ogg, ambiruin.ogg, ambiruin2.ogg, ambiruin3.ogg, ambiruin4.ogg, ambiruin5.ogg, ambiruin6.ogg, ambiruin7.ogg, ambisin1.ogg, ambisin2.ogg, ambisin3.ogg, ambisin4.ogg, ambitech.ogg, ambitech2.ogg, ambitech3.ogg, maintambience.ogg, ambispace2.ogg"
+    },
+    {
+      "metadata": "Audio/Ambience/attributions.yml",
+      "issue": "ambiguous-file-pattern",
+      "pattern": "spookyspace1.ogg, spookyspace2.ogg"
+    },
+    {
+      "metadata": "Audio/Items/attributions.yml",
+      "issue": "ambiguous-file-pattern",
+      "pattern": "Toys/toyfall1.ogg, Toys/toyfall2.ogg"
+    },
+    {
+      "metadata": "Audio/Voice/Moth/attributions.yml",
+      "issue": "ambiguous-file-pattern",
+      "pattern": "moth_laugh.ogg, moth_chitter.ogg, moth_squeak.ogg"
+    },
+    {
+      "metadata": "Audio/Voice/Talk/attributions.yml",
+      "issue": "ambiguous-file-pattern",
+      "pattern": "vulp.ogg, vulp_ask.ogg, vulp_exclaim.ogg"
+    },
+    {
+      "metadata": "Audio/Weapons/attributions.yml",
+      "issue": "ambiguous-file-pattern",
+      "pattern": "telescopicon.ogg, telescopicoff.ogg"
+    },
+    {
+      "metadata": "Audio/Weapons/attributions.yml",
+      "issue": "ambiguous-file-pattern",
+      "pattern": "utilityknifeopen.ogg, utilityknifeclose.ogg"
+    },
+    {
+      "metadata": "Textures/Interface/Paper/attributions.yml",
+      "issue": "ambiguous-file-pattern",
+      "pattern": "paper_heading_nanotask.svg, paper_heading_nanotask.svg.96dpi.png"
+    },
+    {
+      "metadata": "Textures/Logo/attribution.yml",
+      "issue": "metadata-parse-error",
+      "error": "while parsing a block mapping\n  in \"<unicode string>\", line 1, column 1:\n    files: [\"icon.ico, logo.png, log ... \n    ^\nexpected <block end>, but found '<block mapping start>'\n  in \"<unicode string>\", line 2, column 3:\n      license: \"CC-BY-SA-4.0\"\n      ^"
+    },
+    {
+      "metadata": "Textures/Logo/icon/attribution.yml",
+      "issue": "metadata-parse-error",
+      "error": "while parsing a block mapping\n  in \"<unicode string>\", line 1, column 1:\n    files: [\"icon-16x16.png, icon-24 ... \n    ^\nexpected <block end>, but found '<block mapping start>'\n  in \"<unicode string>\", line 2, column 3:\n      license: \"CC-BY-SA-4.0\"\n      ^"
+    }
+  ],
+  "unresolvedExamples": [
+    "Audio/Ambience/Antag/nukeops_start.ogg",
+    "Audio/Ambience/Antag/traitor_start.ogg",
+    "Audio/Ambience/Objects/buzzing.ogg",
+    "Audio/Ambience/Objects/emf_buzz.ogg",
+    "Audio/Ambience/Objects/engine_hum.ogg",
+    "Audio/Ambience/Objects/gravity_gen_hum.ogg",
+    "Audio/Ambience/Objects/hdd_buzz.ogg",
+    "Audio/Ambience/Objects/light_hum.ogg",
+    "Audio/Ambience/Objects/periodic_beep.ogg",
+    "Audio/Ambience/Objects/vending_machine_hum.ogg",
+    "Audio/Ambience/ambiatmos.ogg",
+    "Audio/Ambience/ambiatmos2.ogg",
+    "Audio/Ambience/ambicave.ogg",
+    "Audio/Ambience/ambicha1.ogg",
+    "Audio/Ambience/ambicha2.ogg",
+    "Audio/Ambience/ambicha3.ogg",
+    "Audio/Ambience/ambicha4.ogg",
+    "Audio/Ambience/ambidanger.ogg",
+    "Audio/Ambience/ambidanger2.ogg",
+    "Audio/Ambience/ambigen1.ogg",
+    "Audio/Ambience/ambigen10.ogg",
+    "Audio/Ambience/ambigen11.ogg",
+    "Audio/Ambience/ambigen12.ogg",
+    "Audio/Ambience/ambigen13.ogg",
+    "Audio/Ambience/ambigen14.ogg",
+    "Audio/Ambience/ambigen15.ogg",
+    "Audio/Ambience/ambigen2.ogg",
+    "Audio/Ambience/ambigen3.ogg",
+    "Audio/Ambience/ambigen4.ogg",
+    "Audio/Ambience/ambigen5.ogg"
+  ]
+}

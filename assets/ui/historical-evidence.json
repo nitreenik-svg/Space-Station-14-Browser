@@ -1,0 +1,174 @@
+{
+  "nano": {
+    "commit": "ae41d03ec6158e72450c9c045875a11e14fabd74",
+    "files": [
+      {
+        "name": "button.svg.96dpi.png",
+        "sha": "b391378bb08603dacba7306076741a968328d62d",
+        "path": "Resources/Textures/Interface/Nano/button.svg.96dpi.png"
+      },
+      {
+        "name": "checkbox_checked.svg.96dpi.png",
+        "sha": "5c5771fcea20186743e968eba605df04828b9b6f",
+        "path": "Resources/Textures/Interface/Nano/checkbox_checked.svg.96dpi.png"
+      },
+      {
+        "name": "checkbox_unchecked.svg.96dpi.png",
+        "sha": "090d1acc1f6b8db24867c4149a65481cf3601974",
+        "path": "Resources/Textures/Interface/Nano/checkbox_unchecked.svg.96dpi.png"
+      },
+      {
+        "name": "cross.svg.png",
+        "sha": "db213ed45b2e16e8dddac99c6a9e120e2b608afd",
+        "path": "Resources/Textures/Interface/Nano/cross.svg.png"
+      },
+      {
+        "name": "inverted_triangle.svg.png",
+        "sha": "ab0c04390d28c91f1ffdefd82e40b938e67bca84",
+        "path": "Resources/Textures/Interface/Nano/inverted_triangle.svg.png"
+      },
+      {
+        "name": "item_status_left.svg.96dpi.png",
+        "sha": "9fb2e1748426d2d9227d0927fe9098c3e1adfebb",
+        "path": "Resources/Textures/Interface/Nano/item_status_left.svg.96dpi.png"
+      },
+      {
+        "name": "item_status_right.svg.96dpi.png",
+        "sha": "35e200c21f12576efb7d1db12c6c7c12391890ba",
+        "path": "Resources/Textures/Interface/Nano/item_status_right.svg.96dpi.png"
+      },
+      {
+        "name": "lineedit.png",
+        "sha": "506b88b8b95e53ceb92bd95b0ea657418d98adbc",
+        "path": "Resources/Textures/Interface/Nano/lineedit.png"
+      },
+      {
+        "name": "nanoheading.svg.96dpi.png",
+        "sha": "1754c218da1765a594bf3cf755a9c75912ec8516",
+        "path": "Resources/Textures/Interface/Nano/nanoheading.svg.96dpi.png"
+      },
+      {
+        "name": "placeholder.png",
+        "sha": "a55cc2cb5fd7aff3174612b50f4dd7a761114a98",
+        "path": "Resources/Textures/Interface/Nano/placeholder.png"
+      },
+      {
+        "name": "slider_fill.svg.96dpi.png",
+        "sha": "05a780078f98dcb1cdee34c2c165698c9e31d691",
+        "path": "Resources/Textures/Interface/Nano/slider_fill.svg.96dpi.png"
+      },
+      {
+        "name": "slider_grabber.svg.96dpi.png",
+        "sha": "557d1ca819b3fe792405d8491ad150e49c84211a",
+        "path": "Resources/Textures/Interface/Nano/slider_grabber.svg.96dpi.png"
+      },
+      {
+        "name": "slider_outline.svg.96dpi.png",
+        "sha": "de74c2dee04cecabc4b0e8afaa87d93d481a07bc",
+        "path": "Resources/Textures/Interface/Nano/slider_outline.svg.96dpi.png"
+      },
+      {
+        "name": "stripeback.svg.96dpi.png",
+        "sha": "fb35a5634e2ffb84fe95345d9dbd3fda9535737b",
+        "path": "Resources/Textures/Interface/Nano/stripeback.svg.96dpi.png"
+      },
+      {
+        "name": "tabcontainer_panel.png",
+        "sha": "048540878e94da3c338ba1f510b30d70294bc031",
+        "path": "Resources/Textures/Interface/Nano/tabcontainer_panel.png"
+      },
+      {
+        "name": "tooltip.png",
+        "sha": "eadfc72e3706f5728295421c251b941938b3b48a",
+        "path": "Resources/Textures/Interface/Nano/tooltip.png"
+      },
+      {
+        "name": "window_background.png",
+        "sha": "65506ddef58f96a31dc6935d126abd9f79706f30",
+        "path": "Resources/Textures/Interface/Nano/window_background.png"
+      },
+      {
+        "name": "window_header.png",
+        "sha": "1e78eaf12336c68410aaeab2fa31fbf0fca61170",
+        "path": "Resources/Textures/Interface/Nano/window_header.png"
+      },
+      {
+        "name": "cross.svg.png",
+        "path": "Resources/Textures/Interface/Nano/cross.svg.png",
+        "sha": "539f5f23898ba8e1f0a1d91f435b93112f909bd1",
+        "commit": "541ba64c80af8b1f5e7ef756fdecce72067d5a37"
+      }
+    ]
+  },
+  "icons": {
+    "commit": "79dd7a7d7e0baf5370b36d5344c5f6cd77cc9793",
+    "sourceFiles": [
+      {
+        "name": "character.svg",
+        "sha": "33a6078101be65cf46b984a25e353e0d6e59dd84",
+        "path": "Resources/Textures/Interface/character.svg"
+      },
+      {
+        "name": "fist.svg",
+        "sha": "c25a18781dc404314c26be4faf739eaef668d3aa",
+        "path": "Resources/Textures/Interface/fist.svg"
+      },
+      {
+        "name": "gavel.svg",
+        "sha": "0ec1aefde1d7ffd75ba632302ff5f8a10903fe84",
+        "path": "Resources/Textures/Interface/gavel.svg"
+      },
+      {
+        "name": "hamburger.svg",
+        "sha": "a20d7bb5438a3821782341bf06c8ccce993b84d4",
+        "path": "Resources/Textures/Interface/hamburger.svg"
+      },
+      {
+        "name": "hammer.svg",
+        "sha": "e3b5f0f34ba448526b58b52ad3469d039bce2c13",
+        "path": "Resources/Textures/Interface/hammer.svg"
+      },
+      {
+        "name": "inventory.svg",
+        "sha": "512beffd79e133f9867ba4d04e3c6c4a412332ef",
+        "path": "Resources/Textures/Interface/inventory.svg"
+      },
+      {
+        "name": "sandbox.svg",
+        "sha": "a1c91543432487533640d323c17e2af9603bd90a",
+        "path": "Resources/Textures/Interface/sandbox.svg"
+      },
+      {
+        "name": "students-cap.svg",
+        "sha": "64d400e8449288ffbc650c52e4eb83376844a444",
+        "path": "Resources/Textures/Interface/students-cap.svg"
+      },
+      {
+        "name": "target-doll-high.svg",
+        "sha": "2218df9d4c23440b6245c2b2e7308bdc7c66c88a",
+        "path": "Resources/Textures/Interface/target-doll-high.svg"
+      },
+      {
+        "name": "target-doll-low.svg",
+        "sha": "8b77da8529272e0b126c2c054b5f1d3e75f8ad3e",
+        "path": "Resources/Textures/Interface/target-doll-low.svg"
+      },
+      {
+        "name": "target-doll-middle.svg",
+        "sha": "ba9cc8324683313b2c658dc0196945ec7329586a",
+        "path": "Resources/Textures/Interface/target-doll-middle.svg"
+      },
+      {
+        "name": "target-doll.svg",
+        "sha": "b86f3a787818122b35709eaa1cb4112a06300a59",
+        "path": "Resources/Textures/Interface/target-doll.svg"
+      },
+      {
+        "name": "info.svg",
+        "sha": "71762200ae6614aa1973eecfc2a9cea9935dd0bf",
+        "path": "Resources/Textures/Interface/info.svg",
+        "commit": "eeb5cadaa08ea917e4c76e594da3835c6cc3dadb"
+      }
+    ]
+  }
+}

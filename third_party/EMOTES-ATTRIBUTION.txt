@@ -1,0 +1,7 @@
+Icons made by Lorc. Original icon: Duality mask.
+https://game-icons.net/1x1/lorc/duality-mask.html
+https://github.com/game-icons/icons/blob/master/lorc/duality-mask.svg
+License: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+SS14 emotes.svg foreground path matches the original Lorc icon exactly.
+Changes: original black background rectangle removed; white icon foreground
+retained; original SS14 rasterization at 192 DPI included without modification.

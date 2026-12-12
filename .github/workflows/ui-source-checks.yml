@@ -1,0 +1,28 @@
+name: Original UI compatibility checks
+on:
+  push:
+    branches: [original-ui-port]
+    paths:
+      - ui-*.js
+      - ui-*.css
+      - ui-*.html
+      - assets/ui/**
+      - upstream-ui/**
+      - tools/test_ui.cjs
+      - .github/workflows/ui-source-checks.yml
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ui-source-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check ui-color.js
+      - run: node --check ui-port.js
+      - run: node tools/test_ui.cjs
