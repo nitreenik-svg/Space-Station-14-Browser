@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   wasm:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -34,3 +34,4 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Run original atmosphere behavior in WebAssembly
         run: python tools/test_wasm_runtime.py artifacts/browser-host
+
