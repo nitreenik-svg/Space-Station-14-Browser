@@ -1,0 +1,102 @@
+{
+  "version": 107,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2017-2026 Space Wizards Federation",
+  "notice": "Original guidebook source text/definitions only. Referenced images and prototypes keep their own licenses and are not automatically imported here.",
+  "roots": [
+    "NewPlayer",
+    "References",
+    "DefaultRuleset",
+    "CoreRuleset",
+    "StandardRuleset",
+    "MRPRuleset",
+    "RoleTypes",
+    "CoreRules",
+    "RoleplayRules",
+    "SiliconRules",
+    "MRPRules",
+    "BanTypes",
+    "BanDurations",
+    "SS14"
+  ],
+  "parseFailures": [
+    {
+      "id": "Traitors",
+      "path": "ServerInfo/Guidebook/Antagonist/Traitors.xml",
+      "error": "not well-formed (invalid token): line 15, column 13"
+    },
+    {
+      "id": "NuclearOperatives",
+      "path": "ServerInfo/Guidebook/Antagonist/Nuclear Operatives.xml",
+      "error": "not well-formed (invalid token): line 88, column 15"
+    },
+    {
+      "id": "Revolutionaries",
+      "path": "ServerInfo/Guidebook/Antagonist/Revolutionaries.xml",
+      "error": "not well-formed (invalid token): line 20, column 15"
+    },
+    {
+      "id": "SpaceNinja",
+      "path": "ServerInfo/Guidebook/Antagonist/SpaceNinja.xml",
+      "error": "not well-formed (invalid token): line 77, column 63"
+    },
+    {
+      "id": "Salvage",
+      "path": "ServerInfo/Guidebook/Cargo/Salvage.xml",
+      "error": "not well-formed (invalid token): line 30, column 120"
+    },
+    {
+      "id": "FoodRecipes",
+      "path": "ServerInfo/Guidebook/Service/FoodRecipes.xml",
+      "error": "not well-formed (invalid token): line 22, column 11"
+    },
+    {
+      "id": "PastaRecipes",
+      "path": "ServerInfo/Guidebook/Service/PastaRecipes.xml",
+      "error": "not well-formed (invalid token): line 3, column 10"
+    },
+    {
+      "id": "DessertRecipes",
+      "path": "ServerInfo/Guidebook/Service/DessertRecipes.xml",
+      "error": "not well-formed (invalid token): line 3, column 12"
+    },
+    {
+      "id": "SoupRecipes",
+      "path": "ServerInfo/Guidebook/Service/SoupRecipes.xml",
+      "error": "not well-formed (invalid token): line 3, column 9"
+    },
+    {
+      "id": "PieRecipes",
+      "path": "ServerInfo/Guidebook/Service/PieRecipes.xml",
+      "error": "not well-formed (invalid token): line 3, column 8"
+    },
+    {
+      "id": "BarsAndCookiesRecipes",
+      "path": "ServerInfo/Guidebook/Service/BarsAndCookiesRecipes.xml",
+      "error": "not well-formed (invalid token): line 3, column 8"
+    },
+    {
+      "id": "Science",
+      "path": "ServerInfo/Guidebook/Science/Science.xml",
+      "error": "not well-formed (invalid token): line 18, column 58"
+    },
+    {
+      "id": "Janitorial",
+      "path": "ServerInfo/Guidebook/Service/Janitorial.xml",
+      "error": "not well-formed (invalid token): line 29, column 71"
+    }
+  ],
+  "nativeTagCounts": {
+    "Document": 192,
+    "Box": 616,
+    "GuideEntityEmbed": 911,
+    "GuideReagentEmbed": 47,
+    "GuideReagentGroupEmbed": 23,
+    "CommandButton": 1,
+    "GuideMicrowaveGroupEmbed": 10,
+    "GuideLawsetListEmbed": 1,
+    "GuideTechDisciplineEmbed": 4,
+    "Table": 6,
+    "ColorBox": 168
+  }
+}

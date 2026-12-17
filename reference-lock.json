@@ -1,0 +1,22 @@
+{
+  "content": {
+    "repository": "https://github.com/space-wizards/space-station-14.git",
+    "commit": "b99a375be8c7b69f9dcc119ee753e03f751ae853",
+    "path": "original/space-station-14"
+  },
+  "engine": {
+    "repository": "https://github.com/space-wizards/RobustToolbox.git",
+    "commit": "df4fc30b8f2e6bbf6b3ad5bc01c97f4767db5da7",
+    "path": "original/space-station-14/RobustToolbox"
+  },
+  "sdk": "10.0.100",
+  "scope": "Full original SS14 content and RobustToolbox behavior; UI transfer is the first stage, not the complete scope.",
+  "parity": {
+    "ui": "in-progress",
+    "client": "not-ported",
+    "server": "original-source-reference",
+    "systems": "not-ported",
+    "multiplayer": "not-ported",
+    "visual-verification": "pending"
+  }
+}

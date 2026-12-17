@@ -1,0 +1,46 @@
+name: Browser client and shared logic
+on:
+  workflow_dispatch:
+  push:
+    branches: [original-ui-port]
+    paths: ['browser-host/**', '.github/workflows/browser-runtime.yml', 'tools/test_wasm_runtime.py', 'reference-lock.json', 'original/space-station-14', 'ui-color.js', 'upstream-ui/**', '.gitmodules', 'tools/verify_reference.py']
+permissions:
+  contents: read
+jobs:
+  wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Verify clean upstream checkouts before restore
+        run: python3 tools/verify_reference.py
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: cp original/space-station-14/global.json global.json
+      - run: dotnet workload install wasm-tools
+      - name: Build managed desktop assemblies once
+        working-directory: original/space-station-14
+        run: dotnet build Content.Client/Content.Client.csproj -c Release
+      - name: Compile client and shared assemblies for browser host
+        run: |
+          mkdir -p browser-host/obj/managed
+          cp original/space-station-14/bin/Content.Client/Content.Client.dll browser-host/obj/managed/
+          cp original/space-station-14/RobustToolbox/bin/Client/Robust.Client.dll browser-host/obj/managed/
+          dotnet restore browser-host/BrowserHost.csproj --configfile original/space-station-14/nuget.config
+          dotnet publish browser-host/BrowserHost.csproj --no-restore -c Release -o artifacts/browser-host
+      - name: Preserve browser build for runtime investigation
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-client
+          path: artifacts/browser-host/wwwroot
+          if-no-files-found: error
+      - name: Install runtime test browser
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Run original atmosphere behavior in WebAssembly
+        run: python tools/test_wasm_runtime.py artifacts/browser-host

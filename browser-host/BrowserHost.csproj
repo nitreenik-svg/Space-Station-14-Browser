@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WasmEnableHotReload>false</WasmEnableHotReload>
+    <PublishTrimmed>false</PublishTrimmed>
+    <!-- Both upstream executable assemblies are consumed as managed libraries.
+         BrowserHost remains the sole browser entry point. -->
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../original/space-station-14/Content.Shared/Content.Shared.csproj" />
+    <!-- Use one copy of each managed client assembly. Referencing the desktop
+         app graph directly duplicates native runtime assets in the WASM manifest. -->
+    <Reference Include="Content.Client" HintPath="obj/managed/Content.Client.dll" />
+    <Reference Include="Robust.Client" HintPath="obj/managed/Robust.Client.dll" />
+    <Using Include="System" />
+    <PackageReference Include="JetBrains.Annotations" Version="2025.2.4" PrivateAssets="All" />
+    <Using Include="Robust.Shared.Maths" />
+    <Content Include="../assets/ui/*.js" Link="wwwroot/assets/ui/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../ui-port.*" Link="wwwroot/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../ui-color.js" Link="wwwroot/ui-color.js" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
