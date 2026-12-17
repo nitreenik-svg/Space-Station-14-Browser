@@ -2,12 +2,27 @@ using System;
 using System.Runtime.InteropServices.JavaScript;
 using System.Text.Json;
 using Content.Shared.Atmos;
+using Content.Client.Stylesheets.Palette;
 
 // Developer probe, not a game client. Calls the original Content.Shared assembly
 // without copying its atmosphere formulas into the browser implementation.
 public static partial class Program
 {
     public static void Main() { }
+
+    [JSExport]
+    public static string ReadPalette(string hex, double lightness, double chroma)
+    {
+        var p = ColorPalette.FromHexBase(hex, (float)lightness, (float)chroma);
+        static float[] Channels(Color c) => [c.R, c.G, c.B];
+        return JsonSerializer.Serialize(new {
+            @base = Channels(p.Base), element = Channels(p.Element),
+            hover = Channels(p.HoveredElement), pressed = Channels(p.PressedElement),
+            disabled = Channels(p.DisabledElement), background = Channels(p.Background),
+            backgroundLight = Channels(p.BackgroundLight), backgroundDark = Channels(p.BackgroundDark),
+            text = Channels(p.Text), textDark = Channels(p.TextDark)
+        });
+    }
 
     [JSExport]
     public static string CheckOriginalAtmosphere()

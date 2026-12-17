@@ -26,6 +26,7 @@ try:
             raise RuntimeError(error)
         result = page.evaluate('window.SS14_WASM_RESULT')
         assert result['assembly'] == 'Content.Shared', result
+        assert result['channels'] == 150 and result['maxError'] < .5, result
         assert all(result[k] is True for k in ['conserved', 'quarter', 'immutable', 'standardPressure']), result
         print(json.dumps(result, indent=2))
         browser.close()

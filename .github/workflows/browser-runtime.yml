@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [original-ui-port]
-    paths: ['browser-host/**', '.github/workflows/browser-runtime.yml', 'tools/test_wasm_runtime.py', 'reference-lock.json', 'original/space-station-14']
+    paths: ['browser-host/**', '.github/workflows/browser-runtime.yml', 'tools/test_wasm_runtime.py', 'reference-lock.json', 'original/space-station-14', 'ui-color.js', 'upstream-ui/Content.Client/Stylesheets/**']
 permissions:
   contents: read
 jobs:
@@ -34,4 +34,3 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Run original atmosphere behavior in WebAssembly
         run: python tools/test_wasm_runtime.py artifacts/browser-host
-

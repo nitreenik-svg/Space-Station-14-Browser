@@ -9,5 +9,11 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../original/space-station-14/Content.Shared/Content.Shared.csproj" />
+    <Using Include="System" />
+    <PackageReference Include="JetBrains.Annotations" Version="2025.2.4" PrivateAssets="All" />
+    <Using Include="Robust.Shared.Maths" />
+    <Compile Include="../upstream-ui/Content.Client/Stylesheets/Colorspace/ColorExtensions.cs" />
+    <Compile Include="../upstream-ui/Content.Client/Stylesheets/Palette/ColorPalette.cs" />
+    <Content Include="../ui-color.js" Link="wwwroot/ui-color.js" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
