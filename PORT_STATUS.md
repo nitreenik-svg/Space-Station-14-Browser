@@ -67,18 +67,21 @@ are pinned in reference-lock.json and an original source submodule. The referenc
 build workflow builds the original native client/server; this is a baseline check,
 not a browser port. Both pinned native client/server baseline builds passed.
 
-The developer-only browser-host references the unmodified Content.Shared
-project directly. Its .NET 10 WebAssembly publish and actual Chromium runtime
-checks passed on GitHub Actions run 48990079630. The original GasMixture class
+The browser host references Content.Shared and loads the managed Content.Client
+and Robust.Client assemblies. [Chromium verified the three assemblies](https://github.com/nitreenik-svg/Space-Station-14-Browser/actions/runs/50066179617)
+and opened and dismissed the options window with the managed client palette.
+The actual game controller has not been started. The original GasMixture class
 returned standard pressure 101.325 kPa; conservation after RemoveRatio(0.25),
 quarter pressure and immutable mixture checks all passed. These are calls to
 original Content.Shared methods, not reimplemented atmosphere equations.
-This host is not the actual SS14 client and is not connected to a server.
+The menu is rendered by the DOM adapter. The station renderer and game loop
+still depend on native platform services.
 
 The local WebSocket relay forwards binary messages to a fixed loopback UDP
 port. Chromium exercised separate peers against an echo socket, including
-origin and destination rejection. The engine's Lidgren socket integration
-and server handshake are outstanding.
+origin and destination rejection. A [separate Chromium test](https://github.com/nitreenik-svg/Space-Station-14-Browser/actions/runs/50066566169)
+received the original Content.Server status through the HTTP relay. This
+does not exercise the Lidgren game handshake or authenticate a player.
 
 RobustToolbox client/server systems, transport integration and authentication,
 original map loading, full prototype resolution, rendering layers, lighting,
