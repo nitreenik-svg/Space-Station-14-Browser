@@ -22,9 +22,21 @@ PORT_STATUS.md lists the remaining work, including exact theme rendering,
 missing original icons, all other screens, transport, original game systems and
 visual comparison. Pixel-identical and full-game parity are not claimed.
 
-Run node tools/test_ui.cjs to check source-derived controls/order, original
-strings, option tabs, inventory groups, unsupported behavior boundaries and
-asset provenance. These checks are not native/browser screenshot comparison.
+Run `node tools/test_ui.cjs` to check control order, strings, option tabs,
+inventory groups and resource hashes. The Chromium workflow also checks
+pointer input, keyboard dismissal and reduced motion. To reproduce locally
+in a Python virtual environment from the repository root, run
+
+```sh
+python -m pip install playwright==1.56.0
+python -m playwright install chromium
+python tools/test_browser_ui.py
+```
+
+Screenshots are written to `artifacts/ui/<width>/`. The CI artifact
+`browser-ui` retains them for seven days. The workflow does not compare
+them against the native client. The separate WebAssembly test runs managed
+code in a developer page. The menu does not start that page or a server.
 
 For extraction, install requirements-dev.txt and run python tools/import_ui.py
 against an existing official launcher cache. Optional --cache, --zstd and
