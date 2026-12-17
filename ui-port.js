@@ -27,7 +27,25 @@ function renderNode(node,parentOrientation='Vertical'){
  case 'LineEdit':n=el('input','x-lineedit');n.value=a('Text')||'';n.placeholder=loc(a('PlaceHolder')||'');n.setAttribute('aria-label',loc(a('PlaceHolder')||a('Name')||''));break;
  case 'Label':n=el('span','x-label');n.textContent=loc(a('Text')||'');break;
  case 'TextureRect':n=el('img');n.alt='';break;
- case 'ParallaxControl':n=el('div','parallax');n.style.backgroundImage=`url('${UI.parallax}')`;break;
+ case 'ParallaxControl':{
+   n=el('div','parallax');
+   const tile=el('img');
+   tile.onload=()=>{
+     const width=tile.naturalWidth*Number(a('ScaleX')||1);
+     const height=tile.naturalHeight*Number(a('ScaleY')||1);
+     n.style.backgroundSize=width+'px '+height+'px';
+     // Each axis loops at a whole tile boundary, even at different speeds.
+     for(const [axis,size] of [['X',width],['Y',height]]){
+       const speed=Number(a('Speed'+axis));
+       if(!speed)continue;
+       n.style.setProperty('--offset-'+axis.toLowerCase(),Math.sign(speed)*size+'px');
+       n.style.setProperty('--duration-'+axis.toLowerCase(),size/Math.abs(speed)+'s');
+     }
+   };
+   tile.src=UI.parallax;
+   n.style.backgroundImage=`url('${UI.parallax}')`;
+   break;
+ }
  case 'GridContainer':n=el('div','x-grid');n.style.gridTemplateColumns=`repeat(${a('Columns')||2},auto)`;break;
  case 'BoxContainer':n=el('div','x-box '+(a('Orientation')==='Vertical'?'vertical':'horizontal'));break;
  case 'PanelContainer':n=el('div','x-panel');break;
@@ -70,9 +88,15 @@ function showMainMenu(){windows.replaceChildren();root.replaceChildren();const n
  document.title='Space Station 14';
 }
 function openOptions(){const body=el('div'),strip=el('div','tab-strip'),content=el('div','options-content');body.append(strip,content);
- const configs=[['MiscTab','ui-options-tab-misc'],['GraphicsTab','ui-options-tab-graphics'],['KeyRebindTab','ui-options-tab-controls'],['AudioTab','ui-options-tab-audio'],['AccessibilityTab','ui-options-tab-accessibility'],['AdminOptionsTab','ui-options-tab-admin']];
+ const layout=xml(paths.options);
+ const labels={MiscTab:'misc',GraphicsTab:'graphics',KeyRebindTab:'controls',AudioTab:'audio',AccessibilityTab:'accessibility',AdminOptionsTab:'admin'};
+ const configs=layout.children.find(n=>n.getAttribute('Name')==='Tabs').children.map(tab=>[tab.localName,'ui-options-tab-'+labels[tab.localName]]);
  function activate(name,b){for(const other of strip.children)other.setAttribute('aria-selected',String(other===b));const p='Content.Client/Options/UI/Tabs/'+name+'.xaml';content.replaceChildren(renderNode(xml(p)));bindImplementedOptions(content);}
- for(const [name,key]of configs){const b=button(lookup(key),()=>activate(name,b));b.setAttribute('role','tab');strip.append(b);}openWindow(lookup('ui-options-title'),body,'options-window');activate(configs[0][0],strip.children[0]);}
+ for(const [name,key]of configs){const b=button(lookup(key),()=>activate(name,b));b.setAttribute('role','tab');strip.append(b);}
+ const w=openWindow(loc(layout.getAttribute('Title')),body,'options-window');
+ const [width,height]=layout.getAttribute('MinSize').split(/\s+/);
+ w.style.width=width+'px';w.style.height=height+'px';
+ activate(configs[0][0],strip.children[0]);}
 function bindImplementedOptions(container){const fullscreen=named(container,'FullscreenCheckBox')?.querySelector('input');if(fullscreen){fullscreen.disabled=false;fullscreen.checked=!!document.fullscreenElement;fullscreen.onchange=async()=>{try{if(fullscreen.checked)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch{fullscreen.checked=!!document.fullscreenElement;}};}
  const motion=named(container,'ReducedMotionCheckBox')?.querySelector('input');if(motion){motion.disabled=false;motion.checked=document.body.classList.contains('no-motion');motion.onchange=()=>document.body.classList.toggle('no-motion',motion.checked);}}
 function openEscape(){if(windows.children.length){windows.lastElementChild.remove();return;}const n=renderNode(xml(paths.escape));const w=openWindow(lookup('ui-escape-title'),n);for(const b of n.querySelectorAll('button'))b.disabled=true;

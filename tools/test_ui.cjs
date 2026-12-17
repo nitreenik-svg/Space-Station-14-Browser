@@ -32,6 +32,19 @@ const toggle=root.querySelector('[data-slot="inventory"]');toggle.onclick();asse
 assert(root.querySelector('.chat-input-row').querySelector('input').disabled);assert.equal(root.querySelector('.chat-output').textContent,'');
 assert.deepEqual(Array.from(api.unsupportedControls),[]);
 const credits=JSON.parse(fs.readFileSync(path.join(base,'assets/ui/credits.json'),'utf8'));assert(credits.length>=49);assert(credits.every(c=>c.copyright&&c.license&&c.source&&c.sha256));assert(credits.some(c=>c.license.includes('-NC-')));assert(credits.filter(c=>c.key.startsWith('nano-')).every(c=>c.historicalGitBlob));
+const {createHash}=require('node:crypto');
+const assets=context.window.SS14_UI_ASSETS;
+assert.deepEqual(credits.map(c=>c.key).sort(),Object.keys(assets).sort(),'each embedded asset must have exactly one credit');
+for(const credit of credits){
+ const url=assets[credit.key];
+ assert.match(url,/^data:[^,]+;base64,/);
+ const bytes=Buffer.from(url.slice(url.indexOf(',')+1),'base64');
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),credit.sha256,credit.key);
+ if(credit.key.startsWith('nano-')){
+   const hash=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+   assert.equal(hash,credit.historicalGitBlob,credit.key);
+ }
+}
 const P=context.window.SS14_PALETTE;for(const h of ['#4f5376','#545562','#3c854a','#b62124','#a88b5e']){const rgb=P.fromHex(h),back=P.fromLab(P.toLab(rgb));back.forEach((v,i)=>assert(Math.abs(v-rgb[i])<1e-6,'original color space round trip'));}
 assert(P.navy.element.every(x=>x>=0&&x<=1));assert(P.navy.background.every(x=>x>=0&&x<=1));
 assert(root.querySelector('[data-name="EscapeButton"]').querySelector('img'),'original menu icon must be rendered');

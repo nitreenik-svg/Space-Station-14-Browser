@@ -24,6 +24,9 @@ def exercise(browser, base, width, height):
         page.goto(base)
         logo = page.locator('[data-name="Logo"]')
         expect(logo).to_be_visible()
+        background = page.locator(".parallax")
+        expect(background).to_have_css("background-size", "1536px 1536px")
+        expect(background).to_have_css("animation-duration", "307.2s, 76.8s")
         capture("menu")
         box = logo.bounding_box()
         print(width, "logo", box, flush=True)
@@ -38,6 +41,12 @@ def exercise(browser, base, width, height):
         for i in range(6):
             tabs.nth(i).click()
             expect(tabs.nth(i)).to_have_attribute("aria-selected", "true")
+            if i == 4:
+                motion = dialog.locator('[data-name="ReducedMotionCheckBox"] input')
+                motion.check()
+                expect(background).to_have_css("animation-name", "none")
+                motion.uncheck()
+                expect(background).to_have_css("animation-name", "scroll-x, scroll-y")
             capture(f"options-{i}")
         assert page.evaluate("document.fonts.check('13px BoxfontSS14')")
         close = dialog.locator('[data-name="CloseButton"]')
