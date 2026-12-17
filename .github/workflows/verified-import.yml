@@ -20,4 +20,5 @@ jobs:
           python3 tools/import_verified.py "$RUNNER_TEMP/game.zip" "$RUNNER_TEMP/engine.zip" "$RUNNER_TEMP/source.stream"
           test "$(git rev-parse 'verified-input^{tree}')" = 566d9b100b54af71b8bbe7fd7949f5fa6f36d897
       - name: Create vanilla-source only if absent
-        run: git push --force-with-lease=refs/heads/vanilla-source: origin refs/heads/verified-input:refs/heads/vanilla-source
+        run: |
+          git push --force-with-lease=refs/heads/vanilla-source: origin refs/heads/verified-input:refs/heads/vanilla-source
