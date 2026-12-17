@@ -1,7 +1,7 @@
 name: Original UI compatibility checks
 on:
-  push:
-    branches: [original-ui-port]
+  workflow_dispatch:
+  pull_request:
     paths:
       - ui-*.js
       - ui-*.css
@@ -9,13 +9,14 @@ on:
       - assets/ui/**
       - upstream-ui/**
       - tools/test_ui.cjs
+      - tools/test_browser_ui.py
+      - index.html
       - .github/workflows/ui-source-checks.yml
-  pull_request:
 permissions:
   contents: read
 jobs:
   ui-source-checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,3 +27,12 @@ jobs:
       - run: node --check ui-color.js
       - run: node --check ui-port.js
       - run: node tools/test_ui.cjs
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/test_browser_ui.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-ui
+          path: artifacts/ui
+          retention-days: 7
