@@ -9,11 +9,13 @@ on:
       - original/space-station-14
       - .github/workflows/original-reference.yml
       - tools/verify_reference.py
+      - tools/test_server_status.py
+      - tools/local_bridge.py
 permissions:
   contents: read
 jobs:
   native-reference:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -32,3 +34,9 @@ jobs:
       - name: Build original native reference
         working-directory: original/space-station-14
         run: dotnet build ${{ matrix.project }}/${{ matrix.project }}.csproj --configuration Release
+      - name: Check the original server status in Chromium through the loopback bridge
+        if: matrix.project == 'Content.Server'
+        run: |
+          python -m pip install playwright==1.56.0 "aiohttp>=3.12,<4"
+          python -m playwright install --with-deps chromium
+          python tools/test_server_status.py

@@ -4,7 +4,7 @@ import asyncio
 import socket
 from pathlib import Path
 
-from aiohttp import WSMsgType, web
+from aiohttp import ClientError, ClientSession, ClientTimeout, WSMsgType, web
 
 MAX_PACKET = 65507
 
@@ -58,6 +58,22 @@ def application(root, game_port, http_port):
     async def index(request):
         return web.FileResponse(root / "index.html")
 
+    async def status(request):
+        if request.host != host or request.headers.get("Origin", "http://"+host) != "http://"+host:
+            raise web.HTTPForbidden()
+        try:
+            async with ClientSession(timeout=ClientTimeout(total=3)) as session:
+                async with session.get(f"http://127.0.0.1:{game_port}/status", allow_redirects=False) as response:
+                    if response.status != 200:
+                        raise web.HTTPBadGateway()
+                    data = await response.json(content_type=None)
+                    if not isinstance(data, dict) or not isinstance(data.get("name"), str) or type(data.get("players")) is not int:
+                        raise web.HTTPBadGateway()
+                    return web.json_response(data, headers={"Cache-Control": "no-store"})
+        except (ClientError, ValueError, asyncio.TimeoutError):
+            raise web.HTTPServiceUnavailable() from None
+
+    app.router.add_get("/status", status)
     app.router.add_get("/transport", bridge)
     app.router.add_get("/", index)
     app.router.add_static("/", root, show_index=False, follow_symlinks=False)
