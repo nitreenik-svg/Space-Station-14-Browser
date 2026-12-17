@@ -97,6 +97,8 @@ function openGuidebook(){
  let pos=-1;
  const normalize=s=>s.replace(/\s/g,'').toLowerCase();
  for(const id of Object.keys(entries))targets.set(normalize(id),id);
+ // The pinned document links to AirVents, while the entry ID is singular.
+ if(entries.AirVent&&!entries.AirVents)targets.set('airvents','AirVent');
  function branch(id,parent){
    const entry=entries[id];
    if(!entry||nodes.has(id))return;
@@ -156,10 +158,27 @@ function openGuidebook(){
  back.onclick=()=>{if(pos>0){save();pos--;display();}};
  forward.onclick=()=>{if(pos+1<history.length){save();pos++;display();}};
 }
-document.addEventListener('keydown',e=>{
- if(!e.repeat&&window.SS14_GUIDE&&e.code===window.SS14_GUIDE.keys.OpenGuidebook.replace('NumpadNum','Numpad')
-   &&root.querySelector('.game-screen')&&!e.target.closest('input,textarea')){e.preventDefault();openGuidebook();}
-});
+function handleBinding(e){
+ const keys=window.SS14_GUIDE?.keys;
+ if(!keys||e.repeat||e.isComposing||e.metaKey)return;
+ const key=e.code.replace(/^Key([A-Z])$/,'$1').replace(/^Numpad(\d)$/,'NumpadNum$1');
+ const chord=[e.ctrlKey&&'Control',e.altKey&&'Alt',e.shiftKey&&'Shift',key].filter(Boolean).join('+');
+ if(chord===keys.WindowCloseAll){windows.replaceChildren();e.preventDefault();return;}
+ if(chord===keys.CloseModals&&windows.children.length){
+   windows.lastElementChild.remove();e.preventDefault();return;
+ }
+ if(!root.querySelector('.game-screen')||e.target.closest('input,textarea,select,[contenteditable]'))return;
+ if(chord===keys.OpenGuidebook)openGuidebook();
+ else if(chord===keys.ShowEscapeMenu||chord===keys.CloseModals)openEscape();
+ else if(chord===keys.OpenInventoryMenu)root.querySelector('[data-slot="inventory"]').click();
+ else if(chord===keys.SwapHands||chord===keys.SwapHandsReverse){
+   const hands=[...named(root,'HandContainer').children];
+   const from=hands.findIndex(hand=>hand.getAttribute('aria-pressed')==='true');
+   const step=chord===keys.SwapHands?1:-1;
+   hands[(Math.max(from,0)+step+hands.length)%hands.length]?.click();
+ }else return;
+ e.preventDefault();
+}
 function showMainMenu(){windows.replaceChildren();root.replaceChildren();const n=renderNode(xml(paths.main));n.classList.add('main-menu');root.append(n);named(n,'Logo').src=UI.logo;named(n,'UsernameBox').value='';
  named(n,'OptionsButton').onclick=openOptions;named(n,'ChangelogButton').disabled=true;
  // UDP transport and SS14 authentication are not implemented in this browser client.
@@ -201,7 +220,7 @@ function showHUD(){root.replaceChildren();windows.replaceChildren();const screen
  handle.onpointerdown=e=>{const start=chat.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;handle.setPointerCapture(e.pointerId);handle.onpointermove=ev=>{chat.style.width=Math.max(465,Math.min(innerWidth-500,start.width+sx-ev.clientX))+'px';chat.style.height=Math.max(225,Math.min(innerHeight-255,start.height+ev.clientY-sy))+'px';};handle.onpointerup=()=>{handle.onpointermove=null;handle.releasePointerCapture(e.pointerId);};};
  return screen;
 }
-document.addEventListener('keydown',e=>{if(e.code==='Escape'){e.preventDefault();if(windows.children.length)windows.lastElementChild.remove();else if(root.querySelector('.game-screen'))openEscape();}});
+document.addEventListener('keydown',handleBinding);
 window.SS14_UI_PORT={showMainMenu,showHUD,openOptions,get unsupportedControls(){return [...unsupported];}};
 // The HUD route is a developer layout fixture, not a fake connected game.
 if(new URLSearchParams(location.search).get('screen')==='hud')showHUD();else showMainMenu();
