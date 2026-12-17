@@ -48,3 +48,18 @@ button.negative:active:enabled::before{background:var(--negative-pressed)}
 .windowCloseButton{padding:0;min-height:0;background:transparent;flex-shrink:0;clip-path:none}
 .windowCloseButton::before{display:none}
 .windowCloseButton img{display:block;width:22px;height:22px}
+.guide-window{resize:both;overflow:hidden}
+.guide-window .window-body{display:flex;overflow:hidden}
+.guide-split,.guide-split>.vertical,.guide-split [data-name=TreeBox]>.vertical{min-width:0;min-height:0;flex:1}
+.guide-split [data-name=TreeBox]{width:30%;min-width:125px;max-width:50%;overflow:hidden;resize:horizontal}
+.guide-split [data-name=Tree]{overflow:auto}
+.guide-split [data-name=Scroll]{overflow-x:hidden;overflow-wrap:anywhere}
+.guide-row{display:flex;align-items:center}
+.guide-children{padding-left:14px}
+.guide-window .guide-row button,.guide-window p button{background:transparent;clip-path:none;padding:0 3px;text-align:left;white-space:normal}
+.guide-window .guide-row button::before,.guide-window p button::before{display:none}
+.guide-row button[aria-current=true],.guide-row button:hover:enabled{color:var(--gold)}
+.guide-window p button{color:#9cafdc;text-decoration:underline;min-height:0}
+.guide-window p{margin:0 0 15px}
+.guide-window :is(h1,h2,h3){color:var(--gold);margin:0 0 8px}
+.guide-window h1{font-size:20px}.guide-window h2{font-size:16px}.guide-window h3{font-size:12px}

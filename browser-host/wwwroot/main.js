@@ -30,6 +30,7 @@ try {
   await import('./assets/ui/bundle.js');
   await import('./assets/ui/locale.js');
   await import('./assets/ui/layouts.js');
+  await import('./assets/ui/guidebook.js');
   await import('./ui-port.js');
 } catch (error) {
   window.SS14_WASM_ERROR = String(error?.stack || error);

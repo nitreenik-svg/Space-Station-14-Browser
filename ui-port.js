@@ -2,7 +2,7 @@
 /* Browser compatibility layer for the upstream XAML controls retained in upstream-ui/.
    Layout, control order and localization are read from those source files.
    This does not emulate a connected server or claim unported controls work. */
-const UI=window.SS14_UI_ASSETS, FT=window.SS14_LOCALE, SOURCES=window.SS14_UI_SOURCES;
+const UI=window.SS14_UI_ASSETS, FT={...window.SS14_LOCALE,...window.SS14_GUIDE?.strings}, SOURCES=window.SS14_UI_SOURCES;
 const root=document.getElementById('ss14-root'), windows=document.getElementById('window-layer');
 const paths={main:'Content.Client/MainMenu/UI/MainMenuControl.xaml',escape:'Content.Client/Options/UI/EscapeMenu.xaml',options:'Content.Client/Options/UI/OptionsMenu.xaml'};
 const fonts=document.createElement('style');fonts.textContent=`@font-face{font-family:NotoSS14;src:url('${UI.font}')}@font-face{font-family:NotoSS14;font-weight:700;src:url('${UI['font-bold']}')}@font-face{font-family:BoxfontSS14;src:url('${UI['font-title']}')}`;document.head.append(fonts);
@@ -46,6 +46,8 @@ function renderNode(node,parentOrientation='Vertical'){
    n.style.backgroundImage=`url('${UI.parallax}')`;
    break;
  }
+ case 'FancyTree':n=el('div','guide-tree');break;
+ case 'SplitContainer':n=el('div','x-box horizontal guide-split');break;
  case 'GridContainer':n=el('div','x-grid');n.style.gridTemplateColumns=`repeat(${a('Columns')||2},auto)`;break;
  case 'BoxContainer':n=el('div','x-box '+(a('Orientation')==='Vertical'?'vertical':'horizontal'));break;
  case 'PanelContainer':n=el('div','x-panel');break;
@@ -80,6 +82,84 @@ function renderNode(node,parentOrientation='Vertical'){
 function named(container,name){return container.querySelector(`[data-name="${name}"]`);}
 function dragWindow(w,header){header.onpointerdown=e=>{if(e.target.closest('button'))return;const r=w.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;w.style.transform='none';w.style.left=r.left+'px';w.style.top=r.top+'px';header.setPointerCapture(e.pointerId);header.onpointermove=ev=>{w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,ev.clientX-dx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-27,ev.clientY-dy))+'px';};header.onpointerup=()=>{header.onpointermove=null;header.releasePointerCapture(e.pointerId);};};}
 function openWindow(title,body,cls=''){const w=el('section','nano-window '+cls);w.setAttribute('role','dialog');w.setAttribute('aria-label',title);const frame=renderNode(xml('Content.Client/UserInterface/Controls/FancyWindow.xaml'));frame.classList.add('fancy-window-frame');named(frame,'WindowTitle').textContent=title;named(frame,'CloseButton').onclick=()=>w.remove();const b=named(frame,'ContentsContainer');b.classList.add('window-body');b.append(body);w.append(frame);windows.append(w);dragWindow(w,named(frame,'WindowHeader').parentElement);return w;}
+function openGuidebook(){
+ const old=windows.querySelector('.guide-window');
+ if(old){old.remove();return;}
+ const {entries,roots,keys}=window.SS14_GUIDE;
+ const layout=xml('Content.Client/Guidebook/Controls/GuidebookWindow.xaml');
+ const body=renderNode(layout.children[0]);
+ const w=openWindow(loc(layout.getAttribute('Title')),body,'guide-window');
+ const [width,height]=layout.getAttribute('SetSize').split(' ');
+ w.style.width=width+'px';w.style.height=height+'px';
+ const tree=named(body,'Tree'),out=named(body,'EntryContainer'),scroll=named(body,'Scroll');
+ const back=named(body,'BackButton'),forward=named(body,'ForwardButton');
+ const history=[],nodes=new Map(),targets=new Map();
+ let pos=-1;
+ const normalize=s=>s.replace(/\s/g,'').toLowerCase();
+ for(const id of Object.keys(entries))targets.set(normalize(id),id);
+ function branch(id,parent){
+   const entry=entries[id];
+   if(!entry||nodes.has(id))return;
+   const row=el('div','guide-row'),children=el('div','guide-children');
+   const select=button(lookup(entry.name),()=>visit(id));
+   select.dataset.guide=id;
+   nodes.set(id,select);
+   if(entry.children?.length){
+     const expand=button('▶',()=>{children.hidden=!children.hidden;expand.textContent=children.hidden?'▶':'▼';});
+     expand.setAttribute('aria-label',lookup(entry.name));children.hidden=true;row.append(expand);
+   }
+   row.append(select);parent.append(row,children);
+   for(const child of entry.children||[])branch(child,children);
+ }
+ for(const id of [...roots].sort((a,b)=>(entries[a].priority??0)-(entries[b].priority??0)||
+    lookup(entries[a].name).localeCompare(lookup(entries[b].name),'en')))branch(id,tree);
+ function rich(node,text){
+   const stack=[node];
+   for(const part of text.split(/(\[\/?(?:bolditalic|bold|italic|color|keybind|textlink|protodata)\b[^\]]*\])/gi)){
+     const parent=stack.at(-1),tag=part.match(/^\[(\/?)(\w+)(.*)\]$/);
+     if(!tag){parent.append(part.replace(/\\([\[\]])/g,'$1'));continue;}
+     if(tag[1]){if(stack.length>1)stack.pop();continue;}
+     const value=tag[3].match(/^="([^"]*)"/)?.[1];
+     if(tag[2]==='keybind'){parent.append(keys[value]||value||'');continue;}
+     if(tag[2]==='textlink'){
+       const target=targets.get(normalize(tag[3].match(/link="([^"]+)"/)?.[1]||''));
+       parent.append(target?button(value,()=>visit(target)):value||'');continue;
+     }
+     if(tag[2]==='protodata'){unsupported.add('protodata');continue;}
+     const span=el('span');
+     if(tag[2].includes('bold'))span.style.fontWeight='bold';
+     if(tag[2].includes('italic'))span.style.fontStyle='italic';
+     if(tag[2]==='color')span.style.color=tag[3].slice(1).replace(/"/g,'');
+     parent.append(span);stack.push(span);
+   }
+ }
+ function display(){
+   const {id,offset}=history[pos];
+   for(const [key,b] of nodes)b.setAttribute('aria-current',String(key===id));
+   back.disabled=pos===0;forward.disabled=pos===history.length-1;
+   named(body,'Placeholder').hidden=true;out.hidden=false;out.replaceChildren();
+   const text=entries[id].markup.replace(/<!--[\s\S]*?-->/g,'').replace(/<\/?([A-Z]\w*)\b[^>]*>/g,(_,type)=>{
+     if(!['Document','Box','Table'].includes(type))unsupported.add(type);
+     return '\n\n';
+   });
+   for(const line of text.split(/\n\s*\n|\n(?=\s*(?:#{1,3}|-)\s)|(?<=^#{1,3} .+)\n/m)){
+     const s=line.trim().replace(/\s*\n\s*/g,' ');
+     if(!s)continue;
+     const heading=s.match(/^(#{1,3})\s+/);
+     const p=el(heading?'h'+heading[1].length:'p');
+     rich(p,s.replace(/^#{1,3}\s+/,'').replace(/^-\s+/,'• '));out.append(p);
+   }
+   scroll.scrollTop=offset;
+ }
+ function save(){if(pos>=0)history[pos].offset=scroll.scrollTop;}
+ function visit(id){save();history.splice(++pos,Infinity,{id,offset:0});display();}
+ back.onclick=()=>{if(pos>0){save();pos--;display();}};
+ forward.onclick=()=>{if(pos+1<history.length){save();pos++;display();}};
+}
+document.addEventListener('keydown',e=>{
+ if(!e.repeat&&window.SS14_GUIDE&&e.code===window.SS14_GUIDE.keys.OpenGuidebook.replace('NumpadNum','Numpad')
+   &&root.querySelector('.game-screen')&&!e.target.closest('input,textarea')){e.preventDefault();openGuidebook();}
+});
 function showMainMenu(){windows.replaceChildren();root.replaceChildren();const n=renderNode(xml(paths.main));n.classList.add('main-menu');root.append(n);named(n,'Logo').src=UI.logo;named(n,'UsernameBox').value='';
  named(n,'OptionsButton').onclick=openOptions;named(n,'ChangelogButton').disabled=true;
  // UDP transport and SS14 authentication are not implemented in this browser client.
@@ -108,7 +188,7 @@ function showHUD(){root.replaceChildren();windows.replaceChildren();const screen
  const top=el('div','top-left'),bar=el('div','top-bar');
  const topDefinition=xml('Content.Client/UserInterface/Systems/MenuBar/Widgets/GameTopMenuBar.xaml');
  const iconKeys={EscapeButton:'icon-hamburger',CharacterButton:'icon-character',CraftingButton:'icon-hammer',ActionButton:'icon-fist',AHelpButton:'icon-info',GuidebookButton:'icon-information',EmotesButton:'icon-emotes'};
- for(const definition of topDefinition.children){const name=definition.getAttribute('Name');if(['AdminButton','SandboxButton'].includes(name))continue;const b=button('');b.dataset.name=name;b.title=loc(definition.getAttribute('ToolTip')||'');b.setAttribute('aria-label',b.title);const texture=UI[iconKeys[name]];if(texture){const image=el('img');image.src=texture;image.alt='';b.append(image);}if(name==='EscapeButton'){b.onclick=openEscape;}else b.disabled=true;bar.append(b);}top.append(bar);screen.append(top);
+ for(const definition of topDefinition.children){const name=definition.getAttribute('Name');if(['AdminButton','SandboxButton'].includes(name))continue;const b=button('');b.dataset.name=name;b.title=loc(definition.getAttribute('ToolTip')||'');b.setAttribute('aria-label',b.title);const texture=UI[iconKeys[name]];if(texture){const image=el('img');image.src=texture;image.alt='';b.append(image);}if(name==='EscapeButton'){b.onclick=openEscape;}else if(name==='GuidebookButton'&&window.SS14_GUIDE){b.onclick=openGuidebook;}else b.disabled=true;bar.append(b);}top.append(bar);screen.append(top);
  const template=window.SS14_INVENTORY_TEMPLATE;
  const inventory=el('div','inventory-gui'),grid=el('div','inventory-hotbar');grid.hidden=true;const toggle=slot('toggle','inventory');toggle.onclick=()=>grid.hidden=!grid.hidden;
  for(const def of template.slots.filter(s=>!s.slotGroup||s.slotGroup==='Default')){const s=slot(def.slotTexture,def.name);s.disabled=true;const [x,y]=String(def.uiWindowPos).split(',').map(Number);s.style.gridColumn=String(x+1);s.style.gridRow=String(4-y);grid.append(s);}inventory.append(grid,toggle);screen.append(inventory);
