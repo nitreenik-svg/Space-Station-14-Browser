@@ -1,0 +1,79 @@
+using Content.Shared.FixedPoint;
+using Content.Shared.Mech.Systems;
+using Content.Shared.Whitelist;
+using Robust.Shared.Containers;
+using Robust.Shared.GameStates;
+
+namespace Content.Shared.Mech.Components;
+
+/// <summary>
+/// A large, pilotable machine that has equipment that is
+/// powered via an internal battery.
+/// </summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[Access(typeof(MechSystem))]
+public sealed partial class MechComponent : Component
+{
+    /// <summary>
+    /// How much "health" the mech has left.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
+    public FixedPoint2 Integrity;
+
+    /// <summary>
+    /// The maximum amount of damage the mech can take.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public FixedPoint2 MaxIntegrity = 250;
+
+    /// <summary>
+    /// Whether the mech has been destroyed and is no longer pilotable.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
+    public bool Broken = false;
+
+    /// <summary>
+    /// The current selected equipment of the mech.
+    /// If null, the mech is using just its fists.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public EntityUid? CurrentSelectedEquipment;
+
+    /// <summary>
+    /// The maximum amount of equipment items that can be installed in the mech
+    /// </summary>
+    [DataField]
+    public int MaxEquipmentAmount = 3;
+
+    /// <summary>
+    /// A whitelist for inserting equipment items.
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? EquipmentWhitelist;
+
+    /// <summary>
+    /// A container for storing the equipment entities.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite)]
+    public Container EquipmentContainer = default!;
+
+    [ViewVariables]
+    public readonly string EquipmentContainerId = "mech-equipment-container";
+
+    /// <summary>
+    /// How long it takes to pull out the battery.
+    /// </summary>
+    [DataField]
+    public float BatteryRemovalDelay = 2;
+
+    #region Visualizer States
+    [DataField]
+    public string? BaseState;
+
+    [DataField]
+    public string? OpenState;
+
+    [DataField]
+    public string? BrokenState;
+    #endregion
+}

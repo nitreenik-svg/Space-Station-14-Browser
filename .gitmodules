@@ -1,0 +1,12 @@
+[submodule "original/space-station-14/RobustToolbox/Lidgren.Network/Lidgren.Network"]
+	path = original/space-station-14/RobustToolbox/Lidgren.Network/Lidgren.Network
+	url = https://github.com/space-wizards/lidgren-network-gen3.git
+[submodule "original/space-station-14/RobustToolbox/XamlX"]
+	path = original/space-station-14/RobustToolbox/XamlX
+	url = https://github.com/space-wizards/XamlX.git
+[submodule "original/space-station-14/RobustToolbox/Robust.LoaderApi"]
+	path = original/space-station-14/RobustToolbox/Robust.LoaderApi
+	url = https://github.com/space-wizards/Robust.LoaderApi.git
+[submodule "original/space-station-14/RobustToolbox/cefglue"]
+	path = original/space-station-14/RobustToolbox/cefglue
+	url = https://github.com/space-wizards/cefglue.git
