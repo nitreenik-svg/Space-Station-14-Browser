@@ -6,6 +6,9 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <WasmEnableHotReload>false</WasmEnableHotReload>
     <PublishTrimmed>false</PublishTrimmed>
+    <!-- Both upstream executable assemblies are consumed as managed libraries.
+         BrowserHost remains the sole browser entry point. -->
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../original/space-station-14/Content.Client/Content.Client.csproj" />
