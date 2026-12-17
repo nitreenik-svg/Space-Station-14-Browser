@@ -32,8 +32,12 @@ custom sandbox is excluded from the new entry point.
   These checks detect byte changes. They cannot verify the terms of a grant.
 - Window hierarchy now uses the original FancyWindow.xaml, Boxfont Round title
   font and original close texture, rather than a manually constructed header.
-- Guidebook importer preserves all 205 original documents. Thirteen use native
-  pseudo-XAML that a strict XML parser rejects; their raw markup is retained.
+- The current guidebook uses 207 entries and 166 bindings from the pinned
+  game archive. The HUD information button and Numpad 0 open the tree.
+  [Chromium checks](https://github.com/nitreenik-svg/Space-Station-14-Browser/actions/runs/50065703663)
+  cover a guide link, back, forward and dismissal at three viewport sizes.
+  The text renderer omits dynamic embeds, command controls and prototype data.
+  The separate historical launcher-cache importer is not used at runtime.
 
 ## Still blocking original UI parity
 
@@ -51,7 +55,7 @@ custom sandbox is excluded from the new entry point.
 - Main-menu parallax uses one attributed Snowball background layer.
   The layout supplies scale and speed. Each axis repeats after one full tile.
   Additional layers and random scene selection are still missing.
-- Server/lobby, character editor, construction, guidebook, storage, alerts,
+- Server/lobby, character editor, construction, guidebook embeds, storage, alerts,
   actions, emotes, character and other original windows are not yet ported.
 - Current browser controls have not yet undergone visual comparison against
   the same native SS14 revision.
@@ -71,12 +75,16 @@ quarter pressure and immutable mixture checks all passed. These are calls to
 original Content.Shared methods, not reimplemented atmosphere equations.
 This host is not the actual SS14 client and is not connected to a server.
 
-RobustToolbox client/server systems, network transport and authentication,
+The local WebSocket relay forwards binary messages to a fixed loopback UDP
+port. Chromium exercised separate peers against an echo socket, including
+origin and destination rejection. The engine's Lidgren socket integration
+and server handshake are outstanding.
+
+RobustToolbox client/server systems, transport integration and authentication,
 original map loading, full prototype resolution, rendering layers, lighting,
 physics, atmosphere, electricity, damage/medicine, chemistry, construction,
 roles, antagonist systems, rounds and multiplayer remain outstanding.
-Direct Connect is disabled until transport exists; it never pretends that a
-local UI fixture is an authenticated or connected SS14 session.
+Direct Connect remains disabled until an actual game handshake is available.
 
 The original Saltern map was obtained for later importer development, but
 is not presented as a working station or integrated game.

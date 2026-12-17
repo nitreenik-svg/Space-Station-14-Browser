@@ -14,8 +14,8 @@
     <ProjectReference Include="../original/space-station-14/Content.Shared/Content.Shared.csproj" />
     <!-- Use one copy of each managed client assembly. Referencing the desktop
          app graph directly duplicates native runtime assets in the WASM manifest. -->
-    <Reference Include="Content.Client" HintPath="../original/space-station-14/bin/Content.Client/Content.Client.dll" />
-    <Reference Include="Robust.Client" HintPath="../original/space-station-14/RobustToolbox/bin/Client/Robust.Client.dll" />
+    <Reference Include="Content.Client" HintPath="obj/managed/Content.Client.dll" />
+    <Reference Include="Robust.Client" HintPath="obj/managed/Robust.Client.dll" />
     <Using Include="System" />
     <PackageReference Include="JetBrains.Annotations" Version="2025.2.4" PrivateAssets="All" />
     <Using Include="Robust.Shared.Maths" />

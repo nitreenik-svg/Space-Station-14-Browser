@@ -27,6 +27,9 @@ jobs:
         run: dotnet build Content.Client/Content.Client.csproj -c Release
       - name: Compile client and shared assemblies for browser host
         run: |
+          mkdir -p browser-host/obj/managed
+          cp original/space-station-14/bin/Content.Client/Content.Client.dll browser-host/obj/managed/
+          cp original/space-station-14/RobustToolbox/bin/Client/Robust.Client.dll browser-host/obj/managed/
           dotnet restore browser-host/BrowserHost.csproj --configfile original/space-station-14/nuget.config
           dotnet publish browser-host/BrowserHost.csproj --no-restore -c Release -o artifacts/browser-host
       - name: Preserve browser build for runtime investigation
