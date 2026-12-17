@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [original-ui-port]
-    paths: ['browser-host/**', '.github/workflows/browser-runtime.yml', 'tools/test_wasm_runtime.py', 'reference-lock.json', 'original/space-station-14', 'ui-color.js', 'upstream-ui/Content.Client/Stylesheets/**']
+    paths: ['browser-host/**', '.github/workflows/browser-runtime.yml', 'tools/test_wasm_runtime.py', 'reference-lock.json', 'original/space-station-14', 'ui-color.js', 'upstream-ui/**', '.gitmodules', 'tools/verify_reference.py']
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,8 @@ jobs:
         with:
           submodules: recursive
           persist-credentials: false
+      - name: Verify clean upstream checkouts before restore
+        run: python3 tools/verify_reference.py
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
