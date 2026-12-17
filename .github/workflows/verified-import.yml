@@ -1,0 +1,23 @@
+name: Verify and store vanilla archives
+on:
+  push:
+    branches: [import-verified-archives]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Fetch pinned GitHub ZIPs and compare all members with submitted files
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/game.zip" https://codeload.github.com/space-wizards/space-station-14/zip/b99a375be8c7b69f9dcc119ee753e03f751ae853
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/engine.zip" https://codeload.github.com/space-wizards/RobustToolbox/zip/df4fc30b8f2e6bbf6b3ad5bc01c97f4767db5da7
+          export STAMP=$(date +%s)
+          python3 tools/import_verified.py "$RUNNER_TEMP/game.zip" "$RUNNER_TEMP/engine.zip" "$RUNNER_TEMP/source.stream"
+          test "$(git rev-parse 'verified-input^{tree}')" = 566d9b100b54af71b8bbe7fd7949f5fa6f36d897
+      - name: Create vanilla-source only if absent
+        run: git push --force-with-lease=refs/heads/vanilla-source: origin refs/heads/verified-input:refs/heads/vanilla-source
