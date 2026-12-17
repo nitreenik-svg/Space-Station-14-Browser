@@ -4,11 +4,21 @@ using System.Text.Json;
 using Content.Shared.Atmos;
 using Content.Client.Stylesheets.Palette;
 
-// Developer probe, not a game client. Calls the original Content.Shared assembly
-// without copying its atmosphere formulas into the browser implementation.
+// Managed bridge for the browser. The native window loop must not run on the DOM thread.
 public static partial class Program
 {
     public static void Main() { }
+
+    [JSExport]
+    public static string ClientAssemblies()
+    {
+        var entry = typeof(Content.Client.Entry.EntryPoint);
+        return JsonSerializer.Serialize(new {
+            content = entry.Assembly.GetName().Name,
+            engine = typeof(Robust.Client.UserInterface.Control).Assembly.GetName().Name,
+            palette = typeof(ColorPalette).Assembly.GetName().Name
+        });
+    }
 
     [JSExport]
     public static string ReadPalette(string hex, double lightness, double chroma)

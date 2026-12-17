@@ -8,12 +8,12 @@
     <PublishTrimmed>false</PublishTrimmed>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../original/space-station-14/Content.Shared/Content.Shared.csproj" />
+    <ProjectReference Include="../original/space-station-14/Content.Client/Content.Client.csproj" />
     <Using Include="System" />
     <PackageReference Include="JetBrains.Annotations" Version="2025.2.4" PrivateAssets="All" />
     <Using Include="Robust.Shared.Maths" />
-    <Compile Include="../upstream-ui/Content.Client/Stylesheets/Colorspace/ColorExtensions.cs" />
-    <Compile Include="../upstream-ui/Content.Client/Stylesheets/Palette/ColorPalette.cs" />
+    <Content Include="../assets/ui/*.js" Link="wwwroot/assets/ui/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../ui-port.*" Link="wwwroot/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../ui-color.js" Link="wwwroot/ui-color.js" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
